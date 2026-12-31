@@ -78,13 +78,13 @@ const app=document.querySelector('main'),voice=document.querySelector('#voice'),
 const topics=['Cómo encender mi Yamaha','Conoce los botones','Aprende las marchas','Cómo avanzar y frenar','Cómo apagarla','No consigo arrancarla','Practica en casa']
 const symbols=['key','controls','gear','brake','power','help','book']
 const lessons=[
-[['book','Antes de arrancar','Iñaki, vamos a prepararnos sin encender el motor. Falta confirmar el manual de tu Grizzly 2027.'],['sun','Siempre al aire libre','Nunca arranques en un garaje o recinto cerrado. Los gases del motor pueden intoxicarte.'],['helmet','Protégete','Usa casco homologado, gafas, guantes, botas que cubran el tobillo, manga larga y pantalón largo.'],['people','Tu primera práctica','Hazla con un instructor cualificado, sin pasajeros, en terreno llano y despejado. Guarda el teléfono antes de conducir.'],['book','Comprueba el modelo','Pide al instructor que compare el manual con tu quad y revise contigo los mandos y las comprobaciones previas. Esta guía todavía no indica cómo arrancar.']],
-[['key','La llave','Permite controlar el contacto. Aprende estos nombres en casa, sin tocar los mandos.'],['power','Arranque','El botón de arranque sirve para poner en marcha el motor. El dibujo es orientativo.'],['stop','Parada del motor','Su función es interrumpir el funcionamiento del motor. Es distinto del freno.'],['light','Luces','El mando de luces controla la iluminación. Su forma y ubicación pueden variar.'],['screen','El cuadro','Es la pantalla donde aparecen los indicadores y avisos. Pide al instructor que te enseñe qué significa cada uno.']],
+[['book','Antes de arrancar','Iñaki, vamos a prepararnos sin encender el motor. Pulsa Siguiente para encontrar la llave y el botón de arranque en el modelo del dibujo.'],['sun','Siempre al aire libre','Nunca arranques en un garaje o recinto cerrado. Los gases del motor pueden intoxicarte.'],['helmet','Protégete','Usa casco homologado, gafas, guantes, botas que cubran el tobillo, manga larga y pantalón largo.'],['people','Antes de conducir','La guía sirve para aprender en casa. La conducción real requiere formación práctica, sin pasajeros y sin usar el móvil.'],['book','Lo que ya sabes','Ahora puedes distinguir el arranque de la parada. Para encender el quad hace falta verificar primero su manual exacto.']],
+[],
 [['P','Estacionamiento','La P identifica la posición de estacionamiento.'],['R','Marcha atrás','La R indica retroceso.'],['N','Punto muerto','La N indica que no hay una marcha de avance o retroceso engranada. El quad puede rodar.'],['H','Gama larga','La H identifica la gama larga de avance.'],['L','Gama corta','La L identifica la gama corta de avance.']],
-[['hand','El acelerador','El acelerador de pulgar es un mando de mano. No es el pedal de un coche.'],['brake','Los frenos','Las manetas y el pedal de freno sirven para reducir la velocidad. Confirma con tu instructor qué controla cada uno.'],['people','Reconoce los mandos','Con el motor apagado y el vehículo asegurado, pide al instructor que te señale los frenos y el acelerador. No los acciones.'],['sun','La primera clase','Practica solo con un instructor en una zona plana y despejada, sin pasajeros y con el móvil guardado.']],
-[['power','Apagado normal','Apagar el motor y dejar el quad estacionado son tareas distintas. Pide que te enseñen las dos antes de tu primera práctica.'],['stop','Parada de emergencia','El interruptor de parada del motor no sustituye al freno. Aprende a reconocerlo con tu instructor antes de conducir.'],['book','Antes de usar el quad','Falta comprobar el procedimiento de tu versión. Consulta el manual correspondiente y practica el apagado con el instructor.']]]
+[['hand'],['brake'],['book','Repasa conmigo','Vuelve a las imágenes y busca la maneta, el pedal y el acelerador. Puedes tocar cada dibujo para ampliarlo.'],['sun','El terreno','La primera práctica real debe hacerse en terreno llano y despejado, sin pasajeros y con el móvil guardado.']],
+[[200,'Apagado normal','Apagar el motor y dejar el quad estacionado son tareas distintas. La letra P indica estacionamiento en este manual.'],[251,'Parada de emergencia','El interruptor número 3 interrumpe el funcionamiento del motor. No sustituye a los frenos.',59,65],['book','Recuerda','Antes de usar el quad hay que confirmar cómo se apaga y se estaciona en tu versión.']]]
 const questions=[['screen','¿Se encendió la pantalla?'],['key','¿Estaba puesta la llave?'],['gear','¿Qué letra viste?'],['sound','¿Escuchaste algún sonido?'],['brake','¿Viste alguna luz de aviso?'],['stop','¿Reconociste el interruptor de parada?']]
-const quiz=[['¿Qué identifica el contacto?',['La llave','Las luces','El freno'],0],['¿Qué botón pone en marcha el motor?',['Luces','Arranque','Parada'],1],['¿Qué interrumpe el funcionamiento del motor?',['Cuadro','Freno','Interruptor de parada'],2],['¿Qué mando permite acelerar?',['Acelerador','Freno','Llave'],0],['¿Qué sirve para reducir la velocidad?',['Luces','Frenos','Cuadro'],1],['¿Qué letra significa estacionamiento?',['N','R','P'],2],['¿Cuál es el punto muerto?',['N','H','L'],0]]
+const quiz=[['¿Qué identifica el contacto?',['La llave','Las luces','El freno'],0],['¿Qué número señala el arranque?',['1','2','3'],1],['¿Qué número señala la parada del motor?',['1','2','3'],2],['¿Qué mando permite acelerar?',['Acelerador','Freno','Llave'],0],['¿Qué sirve para reducir la velocidad?',['Luces','Frenos','Cuadro'],1],['¿Qué letra significa estacionamiento?',['N','R','P'],2],['¿Cuál es el punto muerto?',['N','H','L'],0]]
 let t=-1,i=0,answers=[],narration='',slow=false
 function save(k,v){try{localStorage.setItem(k,v)}catch{}}
 try{document.documentElement.classList.toggle('big',localStorage.big==='true');slow=localStorage.slow==='true'}catch{}
@@ -115,7 +115,7 @@ const start=[
 [340,'El pedal de freno','El número 1 señala el pedal del freno trasero en este modelo.',50,72],
 [310,'El acelerador','La pequeña palanca inferior es el acelerador de pulgar. No es el botón de arranque.',60,79]]
 const prep=lessons[0]
-lessons[0]=[prep[0],prep[1],[650,...prep[2].slice(1)],prep[3],...start,prep[4]]
+lessons[0]=[[180,...prep[0].slice(1)],...start.slice(1),prep[1],[650,...prep[2].slice(1)],prep[3],prep[4]]
 const front=[330,'El freno delantero','El número 1 señala la maneta del freno delantero en el modelo del dibujo.',64,31]
 lessons[1]=[start[0],start[1],start[2],start[3],[251,'Las luces','El número 1 señala el interruptor de luces.',60,38],start[4],start[5],start[6],front,start[7],start[8]]
 lessons[3]=[start[8],front,start[6],start[7],...lessons[3].slice(2)]
@@ -135,12 +135,14 @@ function answer(n){answers[i]=(i===2?['P','R','N','H','L','No lo sé']:['Sí','N
 function grade(n){
  const [q,a,c]=quiz[i];const msg=(n===c?'Muy bien, Iñaki. ':'Vamos a verlo juntos. ')+ 'La respuesta es '+a[c]+'.'
  document.querySelectorAll('#options button').forEach((b,j)=>b.classList.toggle('ok',j===c))
- feedback.innerText=msg;advance.hidden=false;narration=q+' '+msg;silence()
+ const target=[start[1],start[2],start[3],start[8],start[6]][i]
+ if(target){const frame=app.querySelector('.frame');if(!frame.querySelector('.pin'))frame.insertAdjacentHTML('beforeend','<span class="pin" style="left:'+target[3]+'%;top:'+target[4]+'%"></span>')}
+ feedback.innerText=msg+(target?' '+target[2]:'');advance.hidden=false;narration=q+' '+feedback.innerText;silence();feedback.scrollIntoView({block:'center'})
 }
 function go(topic,index=0){
  silence();t=topic;i=index
  if(t===-1){
- app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p><small>Para estudiar en casa, sin arrancar.</small></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="enlarge(this)"><img src="grizzly.png" alt="Ampliar foto de la Grizzly"><small>Foto de referencia · Grizzly 700 EPS 2024</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">Guía para practicar en casa. Pendiente de confirmar la versión 2027. No uses el móvil mientras conduces.<br>Foto de Yamaha Motor Europe · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
+ app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p><small>Guía visual · Sin arrancar el motor</small></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="enlarge(this)"><img src="grizzly.png" alt="Ampliar foto de la Grizzly"><small>Foto de referencia · Grizzly 700 EPS 2024</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">Guía para practicar en casa. Pendiente de confirmar la versión 2027. No uses el móvil mientras conduces.<br>Foto de Yamaha Motor Europe · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
  narration='Hola, Iñaki. Vamos a conocer tu Yamaha. Esta guía es para practicar en casa. '+topics.join('. ')
  }else{
  let total=lessons[t]?.length??(t===5?7:quiz.length),next=i+1<total?btn('Siguiente →','go('+t+','+(i+1)+')','primary'):btn('Ir al inicio','go(-1)','primary')
@@ -156,8 +158,10 @@ function go(topic,index=0){
  }else{
  title=quiz[i][0];k=['key','power','stop','hand','brake','gear','gear'][i];body='Elige una respuesta.';options=quiz[i][1].map((a,j)=>btn(a,'grade('+j+')')).join('');note='Práctica en casa, sin tocar el quad.'
  }
+ if(t===1&&i===0){body='Elige un mando para verlo de cerca.';options=lessons[1].slice(1).map((a,j)=>btn(a[1],'go(1,'+(j+1)+')')).join('')}
+ if(t===1&&i>0)options=btn('Ver todos los mandos','go(1)')
  app.innerHTML='<article><small class="caution">Solo para estudiar · Sin confirmar para 2027</small><div class="tag">'+topics[t]+' · '+(i+1)+' de '+total+'</div><h1>'+title+'</h1>'+picture(k)+'<p>'+body+'</p><div id="options" class="row">'+options+'</div><p id="feedback" role="status"></p><small>'+note+'</small><div class="row">'+(i?btn('Anterior','back()'):'')+'<div id="advance" '+(t===6?'hidden':'')+'>'+next+'</div></div></article>'
- narration=[title,body,document.querySelector('#options').innerText,note].join('. ')
+ narration=[i===0?'Solo para estudiar. Sin confirmar para 2027.':'',title,body,document.querySelector('#options').innerText,note].join('. ')
  }
  window.scrollTo(0,0);app.focus({preventScroll:true})
 }
