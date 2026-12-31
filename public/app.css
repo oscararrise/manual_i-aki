@@ -24,3 +24,4 @@ html.big .home{grid-template-columns:1fr}html.big .hero{flex-wrap:wrap}html.big 
 @media(min-width:981px) and (max-width:1180px){nav{padding-inline:2vw}nav>*{padding-inline:8px}}
 @media(max-width:700px){nav #style{font-size:21px}}
 header nav>*{scroll-margin:100px} .card{min-width:0} .grid>*{min-width:0} .row>*{min-width:0}
+.safety{display:block;margin-top:12px}.pin{font-size:clamp(16px,2.1vw,24px)}@media(max-width:700px){.hero .safety{font-size:.77rem}}

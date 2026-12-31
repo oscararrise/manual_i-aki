@@ -32,7 +32,7 @@ function stop(){utter=null;synth?.cancel();$('speech').hidden=true;$('pause').te
 function speak(){
  stop()
  if(!synth){$('msg').textContent='Este navegador no dispone de lectura en voz alta.';return}
- const u=utter=new SpeechSynthesisUtterance(main.innerText.slice(0,3500).replace(/\n+/g,'. '))
+ const u=utter=new SpeechSynthesisUtterance((main.querySelector('#results')&&main.innerText.includes(' resultados')?main.innerText.split('resultados')[0]+' resultados. Elige un símbolo o busca por nombre.':main.innerText).slice(0,3500).replace(/\n+/g,'. '))
  u.lang='es-ES';u.rate=rate
  const voice=synth.getVoices().find(v=>v.lang.replace('_','-')==='es-ES'&&v.localService)
  if(voice)u.voice=voice
@@ -57,21 +57,25 @@ const swatches=['#f22a40','#ffcf00','#24bd6d','#1583ff','#eee']
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const alias={0:'triangulo peligro',11:'jarra olas',12:'jarra tetera',13:'agua temperatura caliente',19:'pila',33:'cafe taza sueño',35:'triangulo',50:'derrape coche patina',57:'jarra',60:'gasolina combustible',69:'herradura pinchazo rueda llanta',89:'check motor gases',132:'largas faro rayas',142:'hielo nieve copo',143:'herramienta taller'}
 function home(){
- return '<section class="hero"><div>'+h('Hola, Iñaki')+'<p>¿Qué quieres aprender de tu <strong>Golf R</strong>?</p></div><img src="assets/golf.webp" alt="Ilustración orientativa de un Golf R azul"></section>'+grid(entries(sections,(k,[t,d])=>link(k,'<i>'+icon(k)+'</i>'+t+'<small>'+d+'</small>','card')),'home')+row(link('fav',icon('fav')+'Mis favoritos')+link('practicar',icon('practicar')+'Practicar')+link('buscar',icon('buscar')+'Buscar'))
+ return '<section class="hero"><div>'+h('Hola, Iñaki')+'<p>¿Qué quieres aprender de tu <strong>Golf R</strong>?</p><small class="safety">Úsala solo con el coche aparcado.</small></div><img src="assets/golf.webp" alt="Ilustración orientativa de un Golf R azul"></section>'+grid(entries(sections,(k,[t,d])=>link(k,'<i>'+icon(k)+'</i>'+t+'<small>'+d+'</small>','card')),'home')+row(link('fav',icon('fav')+'Mis favoritos')+link('practicar',icon('practicar')+'Practicar')+link('buscar',icon('buscar')+'Buscar'))
 }
 const Rec=window.SpeechRecognition||window.webkitSpeechRecognition
 function search(only){
  return h(only?'¿Qué luz ves?':'Buscar en la guía')+(only?'<p>Elige el color o busca por la forma del símbolo.</p>'+row(colors.map((c,i)=>'<button data-color="'+i+'" aria-pressed="false"><i class="dot" style="background:'+swatches[i]+'"></i>'+c+'</button>').join('')+'<button data-color="5" aria-pressed="true">No sé el color</button>'):'')+row('<input id="q" type="search" aria-label="Buscar" placeholder="'+(only?'Ej. rueda, aceite, triángulo':'Ej. calefacción, freno')+'">'+(Rec?btn('mic','Buscar por voz'):'')+btn('clear','Borrar'))+'<div role="status" id="count"></div><div id="results"></div>'
 }
+let lastSearch=null
 function setupSearch(only){
- let filter=5
+ let filter=lastSearch?.only===only?lastSearch.filter:5
+ if(lastSearch?.only===only)$('q').value=lastSearch.q
+ document.querySelectorAll('[data-color]').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.color===filter))
  function run(){
+ lastSearch={filter,only,q:$('q').value}
  const words=normal($('q').value).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!['que','significa','del','las','los','luz','como','una','para','sirve','pongo','quito','boton','esta','del','testigo'].includes(w))
  const match=s=>words.every(w=>normal(s).includes(w))
  const results=Object.keys(lights).filter(n=>(filter===5||filter===color(n))&&match([alias[n],title(n),...lights[n][1],colors[color(n)]].join(' ')))
  const items=only?[]:Object.keys(all).filter(k=>match(all[k][0]))
  const count=results.length+items.length
- $('count').textContent=count?count+' resultados':'Sin coincidencias. Prueba otra palabra o borra la búsqueda.'
+ $('count').textContent=count?count+(count===1?' resultado':' resultados'):'Sin coincidencias. Prueba otra palabra o borra la búsqueda.'
  $('results').innerHTML=grid(items.map(k=>list(k,all[k][0])).join(''))+grid(results.map(n=>link('l'+n,lamp(n)+title(n))).join(''),'lights')
  }
  $('q').oninput=run
@@ -87,7 +91,8 @@ function light(n,choice){
  const [p,meanings]=lights[n],tip=tips[n],danger=meanings.some(t=>t.includes('No continúe')),choices=tip?.slice(3)||[]
  let body=h(title(n))+(danger?'<p class="danger">No continúes la marcha. Detente en cuanto sea posible y seguro.</p>':'')+'<div class="detail">'+lamp(n)+'</div>'
  body+='<div class="panel">'+(tip?'<p>'+tip[2]+'</p>':'')+(meanings.length>1?'<h2>¿Qué mensaje aparece?</h2>':'')+meanings.map(t=>'<p>'+t+'</p>').join('')+'</div>'
- if(choices.length)body+=h2('¿Cómo se enciende?')+row(choices.map((s,i)=>link('l'+n+'/'+i,s.split('|')[0],choice==i?'primary':'')).join('')+link('l'+n+'/duda','No lo sé'))+(choice?note(choices[choice]?.split('|')[1]||'Si no puedes distinguir el aviso, no sigas y pide asistencia.'):'' )
+ if(choices.length&&choice)body=h(title(n))+(n==='69'?'<p>Detente inmediatamente en cuanto sea seguro. Si hay daños o dudas, no circules.</p>':'')+note(choices[choice]?.split('|')[1]||'Si no puedes distinguir el aviso, no sigas y pide asistencia.')+body.slice(h(title(n)).length)
+ if(choices.length)body+=h2('¿Cómo se enciende?')+row(choices.map((s,i)=>link('l'+n+'/'+i,s.split('|')[0],choice==i?'primary':'')).join('')+link('l'+n+'/duda','No lo sé'))
  if(!tip)body+=note('Identificación orientativa. Comprueba el mensaje del cuadro y el manual de tu coche. Si hay una avería, solicita ayuda especializada.')
  body+=note('Al arrancar, algunas luces se encienden brevemente. Si hay varios avisos, léelos todos. Si hay peligro o no sabes si es seguro circular, detente en cuanto sea seguro y pide asistencia.')
  return body+ref(p+', 21'+(tip?', '+tip[1]:''))+row(link('luces','Ver otras luces')+favorite('l'+n))
@@ -99,7 +104,7 @@ function guide(k,step){
 }
 function map(id){
  const keys=Object.keys(maps),[img,...points]=maps[keys[id]]||maps[keys[0]]
- return h('¿Dónde está el botón?')+row(keys.map((k,i)=>link('mapa/'+i,k,i==id?'primary':'')).join(''))+'<p>Pulsa un número o elige su nombre en la lista.</p><div class="map"><img src="assets/'+img+'.webp" alt="'+keys[id]+' del manual, según equipamiento">'+points.map(([n,x,y,k])=>'<a href="#'+k+'" aria-label="'+n+' '+all[k][0]+'" class="pin" style="left:'+x+'%;top:'+y+'%">'+n+'</a>').join('')+'</div>'+grid(points.map(([n,,,k])=>list(k,n+' · '+all[k][0])).join(''))+h2('Otras zonas')+grid(['techo','asiento','maleta','giro','levas','camara','perfiles','vaho'].map(k=>list(k,all[k][0])).join(''))+ref(img)
+ return h('¿Dónde está el botón?')+row(keys.map((k,i)=>link('mapa/'+i,k,i==id?'primary':'')).join(''))+'<p>Pulsa un número azul o elige su nombre en la lista.</p><div class="map"><img src="assets/'+img+'.webp" alt="'+keys[id]+' del manual, según equipamiento">'+points.map(([n,x,y,k])=>'<a href="#'+k+'" aria-label="'+n+' '+all[k][0]+'" class="pin" style="left:'+x+'%;top:'+y+'%">'+n+'</a>').join('')+'</div>'+grid(points.map(([n,,,k])=>list(k,n+' · '+all[k][0])).join(''))+h2('Otras zonas')+grid(['techo','asiento','maleta','giro','levas','camara','perfiles','vaho'].map(k=>list(k,all[k][0])).join(''))+ref(img)
 }
 function problem(i,answer){
  const name=Object.keys(problems)[i]
@@ -117,6 +122,7 @@ function render(){
  stop();recognition?.abort();$('options').hidden=true;$('style').setAttribute('aria-expanded','false')
  const path=location.hash.slice(1)||'inicio',[k,arg,extra]=path.split('/'),v=/^\d{1,2}$/.test(arg)?arg:undefined
  if(previous&&previous!==path){if(path==='inicio')trail=[];else if(trail.at(-1)===path)trail.pop();else trail.push(previous)}
+ if(path==="inicio")lastSearch=null
  previous=path
  let body
  if(Object.hasOwn(all,k))body=guide(k,v)
