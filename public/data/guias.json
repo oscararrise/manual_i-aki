@@ -215,5 +215,13 @@
   "Pulsa el símbolo en la pantalla o en el volante, si tiene ese mando. Empieza al nivel máximo y el símbolo aparece en rojo.",
   "Pulsa de nuevo para bajar la intensidad. Para apagarla, sigue pulsando hasta que el símbolo se vuelva blanco.",
   "Si vuelves a arrancar en unos diez minutos, puede recuperar el nivel anterior. Para revisar el inicio automático, busca «Calefacción del volante» en Ajustes de climatización."
+ ],
+ "autoVolante": [
+  "¿A qué temperatura se enciende la calefacción del volante?",
+  "217",
+  "0",
+  "El manual no indica una temperatura fija en grados. Si tu coche tiene esta función y está activado el encendido automático, al arrancar se tienen en cuenta la temperatura exterior y la del propio volante.",
+  "Para comprobar si está activada, abre el menú de climatización con el coche aparcado. Entra en «Ajustes de climatización» y revisa la casilla «Calefacción del volante».",
+  "Si vuelves a arrancar en unos diez minutos, la calefacción del volante puede recuperar el último nivel que usaste."
  ]
 }

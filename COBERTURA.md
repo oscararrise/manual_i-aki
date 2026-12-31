@@ -4,7 +4,7 @@ Fuente principal, manual del propietario Golf 2026 aportado por la familia. Se e
 
 - Págs. 5–12 y figuras de capítulos específicos. Mapa de seis zonas con lista alternativa. En el techo, el panel de luces y el volante se añadieron puntos de navegación. Faltan vistas propias del exterior y del acompañante y algunas funciones solo tienen descripción.
 - Págs. 13–21. Se examinaron 180 filas. Hay 131 fichas visuales agrupando significados y excluyendo filas sin símbolo independiente verificado o de otras motorizaciones. Solo parte tiene actuaciones específicas en avisos.json. Las restantes identifican y remiten al mensaje y al manual. No es un sistema de diagnóstico.
-- 26 guías cotidianas, 10 situaciones, 8 temas de mantenimiento y 2 guías de perfiles y levas condicionadas al equipamiento. Referencias en cada ficha. No se publica el PDF completo. Portada ilustrativa generada, diagramas y símbolos del PDF.
+- 27 guías cotidianas, 10 situaciones, 8 temas de mantenimiento y 2 guías de perfiles y levas condicionadas al equipamiento. Referencias en cada ficha. No se publica el PDF completo. Portada ilustrativa generada, diagramas y símbolos del PDF.
 - Tres simulaciones educativas. Voz del dispositivo, búsqueda hablada opcional que puede necesitar red. Preferencias y favoritos locales. La caché incluye textos e imágenes. Hay que abrir la aplicación con conexión una vez y esperar el aviso de disponibilidad.
 
 ## Pendiente

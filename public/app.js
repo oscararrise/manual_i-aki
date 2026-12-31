@@ -110,6 +110,7 @@ function setupSearch(page){
   const show=only?hits:hits.slice(0,8)
   out.innerHTML=only?grid(show.map(r=>link(r.id,lamp(r.n)+r.title)).join(''),'lights'):show.map(result).join('')+(hits.length>8?btn('more','Ver más resultados'):'')
   if(!only){
+   if(hits[0]?.id==='autoVolante')out.insertAdjacentHTML('afterbegin',note(guides.autoVolante[3]+'<br><small>Manual del Golf · pág. 217</small>'))
    if(hits.length>8)$('more').onclick=()=>{$('more').remove();out.insertAdjacentHTML('beforeend',hits.slice(8).map(result).join(''));out.children[8].focus()}
    if(!hits.length)out.innerHTML=grid(suggested.map(k=>list(k,all[k][0])).join(''))
    out.insertAdjacentHTML('beforeend',row(link('preguntar','Hacer una pregunta')))
@@ -128,7 +129,7 @@ function askPage(){
  '<label for="question">¿Qué quieres saber?</label><textarea id="question" rows="2" maxlength="400" placeholder="¿Cómo caliento el volante?"></textarea>'+
  row((Rec?btn('mic','Dictar'):'')+btn('answer','Buscar respuesta')+btn('erase','Borrar'))+
  '<div id="feedback" role="status"></div><div id="answerBox"></div><div id="examples">'+h2('Prueba con una pregunta')+
- ['¿Cómo caliento el volante?','¿Cómo desempaño el parabrisas?','¿Qué significa la luz amarilla del motor?'].map((q,i)=>'<button class="item" data-example="'+i+'">'+q+'</button>').join('')+'</div>'+
+ ['¿A qué temperatura se enciende la calefacción del volante?','¿Cómo caliento el volante?','¿Cómo desempaño el parabrisas?','¿Qué significa la luz amarilla del motor?'].map((q,i)=>'<button class="item" data-example="'+i+'">'+q+'</button>').join('')+'</div>'+
  '<section class="panel" id="external" hidden>'+h2('Continuar en ChatGPT')+
  '<p>Se abrirá ChatGPT con tu pregunta, el modelo y el resumen que ves aquí. No se envía el PDF completo.</p><p><small>No incluyas matrícula, bastidor ni datos personales. El texto viaja en el enlace y puede quedar en el historial. ChatGPT puede equivocarse y tiene límites de uso.</small></p>'+
  '<details><summary>Ver el texto que se compartirá</summary><p id="preview"></p></details>'+
@@ -161,7 +162,7 @@ function setupChat(){
   if(!draft.trim()){feedback.textContent='Escribe una pregunta o elige un ejemplo.';input.focus();return}
   const {hits,approx}=find(draft)
   const r=topicId?find('',true).hits.find(x=>x.id===topicId)|| (all[topicId]?{id:topicId,title:all[topicId][0],kind:'guide'}:null):null
-  const best=skip?null:r||(!approx&&hits[0]?.kind==='guide'&&hits[0].score>=10&&hits[0].score>(hits[1]?.score||0)?hits[0]:null)
+  const best=skip?null:hits[0]?.id==='autoVolante'?hits[0]:r||(!approx&&hits[0]?.kind==='guide'&&hits[0].score>=10&&hits[0].score>(hits[1]?.score||0)?hits[0]:null)
   const context=contextFor(best)
   feedback.textContent=best?'Tema de la guía':hits.length?'Elige el tema si coincide con tu pregunta.':'No encontré ese tema en la guía.'
   if(best){
@@ -198,13 +199,13 @@ function light(n,choice){
  if(choices.length)body+=h2('¿Cómo se enciende?')+row(choices.map((s,i)=>link('l'+n+'/'+i,s.split('|')[0],choice==i?'primary':'')).join('')+link('l'+n+'/duda','No lo sé'))
  if(!tip)body+=note('Identificación orientativa. Comprueba el mensaje del cuadro y el manual de tu coche. Si hay una avería, solicita ayuda especializada.')
  body+=note('Al arrancar, algunas luces se encienden brevemente. Si hay varios avisos, léelos todos. Si hay peligro o no sabes si es seguro circular, detente en cuanto sea seguro y pide asistencia.')
- if(n==='177')body+=row(link('calorVolante','Cómo encenderla y apagarla','primary'))
+ if(n==='177')body+=note(guides.autoVolante[3])+row(link('calorVolante','Cómo encenderla y apagarla','primary'))
  return body+ref(p+', 21'+(tip?', '+tip[1]:''))+row(link('luces','Ver otras luces')+favorite('l'+n)+link('preguntar/l'+n,'Preguntar sobre esta luz'))
 }
 const h2=t=>'<h2>'+t+'</h2>'
 function guide(k,step){
  const [name,p,img,...steps]=all[k],i=Math.min(+step||0,steps.length-1)
- return h(name)+'<small>Paso '+(i+1)+' de '+steps.length+' · Según equipamiento</small><section class="panel">'+(k==='calorVolante'?'<div class="detail">'+lamp(177)+'</div>':'')+'<p>'+steps[i]+'</p>'+(+img?'<img class="photo" src="assets/'+img+'.webp" alt="Ilustración del manual para '+name+'">':'')+'</section>'+row((i?link(k+'/'+(i-1),'Anterior'):'')+(i+1<steps.length?link(k+'/'+(i+1),'Siguiente →','primary'):'')+btn('again','Repetir')+link('inicio','Terminar'))+ref(p)+row(favorite(k)+link('preguntar/'+k,'Preguntar sobre esta guía'))
+ return h(name)+'<small>Paso '+(i+1)+' de '+steps.length+' · Según equipamiento</small><section class="panel">'+(['calorVolante','autoVolante'].includes(k)?'<div class="detail">'+lamp(177)+'</div>':'')+'<p>'+steps[i]+'</p>'+(+img?'<img class="photo" src="assets/'+img+'.webp" alt="Ilustración del manual para '+name+'">':'')+'</section>'+row((i?link(k+'/'+(i-1),'Anterior'):'')+(i+1<steps.length?link(k+'/'+(i+1),'Siguiente →','primary'):'')+btn('again','Repetir')+link('inicio','Terminar'))+ref(p)+(k==='autoVolante'?list('calorVolante','Cómo encenderla y apagarla'):k==='calorVolante'?list('autoVolante',guides.autoVolante[0]):'')+row(favorite(k)+link('preguntar/'+k,'Preguntar sobre esta guía'))
 }
 function map(id){
  const keys=Object.keys(maps),[img,...points]=maps[keys[id]]||maps[keys[0]]

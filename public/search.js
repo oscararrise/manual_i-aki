@@ -2,6 +2,15 @@
 const ignored = new Set(('el la los las de del en por para como que cual al un una con mi me lo le se es esta este tengo quiero necesito donde puedo hay hace sirve significa pongo poner quito quitar activar desactivar encender apagar enciendo apago funciona usar utilizo utilizo ha encendido del coche golf y a').split(' '))
 const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\ba\s*\/\s*c\b/g,'aire acondicionado')
 const tokens = s => normalize(s).match(/[a-z0-9]+/g) || []
+// Detecta la intención sin exigir que cada palabra de la pregunta esté en el título.
+function asksAboutAutoHeat(words){
+ const has=pattern=>words.some(w=>pattern.test(w))
+ const wheel=has(/^(volan.*|timon)$/)||words.some(w=>near(w,'volante'))
+ const heat=has(/^(calef.*|calient.*|calor|calentar|termico)$/)||words.some(w=>near(w,'calefaccion'))
+ const temperature=has(/^(temp.*|grados?|frio|fria|umbral)$/)
+ const automatic=has(/^(cuando|sol[ao]|automatic.*|arranc.*)$/)
+ return wheel&&(temperature||heat&&automatic)&&!has(/^(motor|aceite|refrigerante|asientos?|direccion|averia|rojo|roja|testigo|luz|apaga.*|desactiva.*)$/)
+}
 const aliases = {
  calorVolante:'calentar volante calefactable calefactado caliente manos frias calentar manos calor timon climatizacion',
  calor:'calefacción asiento calefactable calefactado caliente asientos calor',
@@ -35,12 +44,17 @@ export function createSearch(records){
   const words=[...new Set(tokens(text).filter(w=>!ignored.has(w)))].slice(0,20)
   const wantsLight=words.some(w=>['testigo','testigos','simbolo','indicador','luz'].includes(w))
   const terms=words.filter(w=>!['testigo','testigos','simbolo','indicador','boton','botones'].includes(w)&&!(words.length>1&&['luces','luz'].includes(w)))
-  const pool=index.filter(r=>(!only||r.kind==='light')&&(filter===5||r.color===filter))
+  const autoHeat=asksAboutAutoHeat(words)
+  const pool=index.filter(r=>(!only||r.kind==='light')&&(filter===5||r.color===filter)&&(r.id!=='autoVolante'||autoHeat))
+  if(autoHeat){
+   const result=pool.find(r=>r.id===(only?'l177':'autoVolante'))
+   if(result)return {hits:[{...result,score:100}],approx:false}
+  }
   if(!terms.length)return {hits:only||wantsLight?pool.filter(r=>r.kind==='light'):[],approx:false}
-  function rank(fuzzy){
+  function rank(fuzzy,partial=false){
    const hits=[]
    for(const r of pool){
-    let score=0
+    let score=0, matched=0, strong=0
     for(const word of terms){
      let best=0
      for(const [i,field] of r.fields.entries()){
@@ -51,9 +65,12 @@ export function createSearch(records){
       else if(word.length>=4&&field.some(t=>t.includes(word)))best=Math.max(best,weight*.5)
       else if(fuzzy&&i<2&&field.some(t=>near(word,t)))best=Math.max(best,1)
      }
-     if(!best){score=0;break}
+     if(!best){if(partial)continue;score=0;break}
+     matched++
+     if(best>=8)strong++
      score+=best
     }
+    if(partial&&(strong<2||matched<Math.ceil(terms.length*0.55)))continue
     if(score&&r.id==='l89'&&terms.includes('motor')&&terms.some(w=>synonyms.get(w)?.includes('amarillo')))score+=4
     if(score)hits.push({...r,score:score+(r.kind==='light'?(wantsLight?10:0):1)})
    }
@@ -61,7 +78,8 @@ export function createSearch(records){
   }
   const exact=rank(false)
   if(exact.length)return {hits:exact,approx:false}
-  const hits=rank(true)
+  let hits=rank(true)
+  if(!hits.length&&!only&&terms.length>=3&&!wantsLight)hits=rank(true,true)
   return {hits,approx:hits.length>0}
  }
 }
