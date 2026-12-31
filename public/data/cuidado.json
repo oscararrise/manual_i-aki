@@ -1,0 +1,59 @@
+{
+ "gas": [
+  "Qué combustible usar",
+  "539",
+  "539",
+  "Lee la etiqueta del interior de la tapa del depósito de tu coche.",
+  "Compara la identificación con el surtidor. La imagen es un ejemplo. Si no coincide, consulta al taller antes de repostar."
+ ],
+ "ruedas": [
+  "Presión de las ruedas",
+  "660–662",
+  "661",
+  "Busca la etiqueta en el marco de la puerta del conductor o dentro de la tapa del depósito.",
+  "Elige la fila que corresponde a la carga y al neumático. A corresponde al eje delantero y B al trasero.",
+  "Comprueba las presiones en frío con los valores de tu etiqueta. No quites aire por una lectura más alta en caliente."
+ ],
+ "aceite": [
+  "Aceite del motor",
+  "626–632",
+  "629",
+  "La ilustración muestra el tapón de llenado. Busca la norma de aceite en la etiqueta del vano motor.",
+  "Si falta la etiqueta o no sabes cómo medir el nivel de tu motor, solicita una comprobación en el taller. No rellenes a ciegas."
+ ],
+ "agua": [
+  "Líquido refrigerante",
+  "634–641",
+  "0",
+  "Si hay un aviso rojo, detente en cuanto sea seguro, apaga el motor y no sigas.",
+  "Si sale vapor o líquido, no abras el capó. Nunca abras el depósito caliente. Solicita asistencia ante cualquier duda."
+ ],
+ "lava": [
+  "Líquido del limpiaparabrisas",
+  "623",
+  "0",
+  "Busca el símbolo del parabrisas con chorros en la tapa del depósito delantero.",
+  "Revisa el nivel periódicamente. Si necesitas rellenarlo, sigue las precauciones del manual para trabajar con el motor frío y usa un producto adecuado al clima."
+ ],
+ "revision": [
+  "Cuándo hacer la revisión",
+  "18, 701–704",
+  "0",
+  "Si aparece la llave inglesa, revisa el mensaje de servicio del cuadro.",
+  "Confirma la fecha y el kilometraje con tu taller. El intervalo depende del plan de tu vehículo."
+ ],
+ "limpieza": [
+  "Lavado y escobillas",
+  "582–585, 707–708",
+  "0",
+  "Revisa las escobillas con frecuencia. Limpia las sucias y cambia las dañadas. Antes de levantarlas consulta la posición de servicio.",
+  "Tras lavar el coche, los frenos pueden responder peor por la humedad. Tenlo presente antes de salir."
+ ],
+ "emergencia": [
+  "Prepararse para una avería",
+  "102–104",
+  "0",
+  "Localiza el chaleco y el equipo de señalización antes de salir.",
+  "Si llevas botiquín, comprueba la caducidad y repón lo que hayas usado."
+ ]
+}

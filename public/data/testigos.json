@@ -1,0 +1,814 @@
+{
+ "0": [
+  13,
+  [
+   "¡No continúe la marcha! Testigo de advertencia central"
+  ]
+ ],
+ "1": [
+  13,
+  [
+   "Abrocharse el cinturón de seguridad"
+  ]
+ ],
+ "2": [
+  13,
+  [
+   "Freno de estacionamiento electrónico conectado",
+   "Fuerza de retención del freno de estacionamiento electrónico insuficiente",
+   "Tecla del freno de estacionamiento electrónico averiada"
+  ]
+ ],
+ "5": [
+  13,
+  [
+   "¡No continúe la marcha! Avería en el freno de estacionamiento electrónico",
+   "¡No continúe la marcha! Avería en el sistema de frenos",
+   "¡No continúe la marcha! Nivel del líquido de frenos bajo",
+   "¡No continúe la marcha! Servofreno electromecánico averiado"
+  ]
+ ],
+ "9": [
+  13,
+  [
+   "Hacerse cargo del pedal del freno tras la intervención automática en los frenos"
+  ]
+ ],
+ "11": [
+  13,
+  [
+   "¡No continúe la marcha! Nivel de aceite del motor demasiado bajo"
+  ]
+ ],
+ "12": [
+  13,
+  [
+   "¡No continúe la marcha! Presión del aceite del motor demasiado baja"
+  ]
+ ],
+ "13": [
+  14,
+  [
+   "¡No continúe la marcha! Avería en el sistema del líquido refrigerante"
+  ]
+ ],
+ "14": [
+  14,
+  [
+   "¡No continúe la marcha! Avería en la dirección"
+  ]
+ ],
+ "19": [
+  14,
+  [
+   "¡No continúe la marcha! Avería en la alimentación de energía de 12 voltios"
+  ]
+ ],
+ "20": [
+  14,
+  [
+   "Advertencia de colisión"
+  ]
+ ],
+ "21": [
+  14,
+  [
+   "Tome inmediatamente el control de la dirección"
+  ]
+ ],
+ "22": [
+  14,
+  [
+   "Emergency Assist regulando, función de guiado adaptativo en carril activa"
+  ]
+ ],
+ "23": [
+  14,
+  [
+   "Emergency Assist regulando, función de guiado adaptativo en carril pasiva"
+  ]
+ ],
+ "24": [
+  14,
+  [
+   "¡No continúe la marcha! Cambio sobrecalentado",
+   "¡No continúe la marcha! Cambio averiado"
+  ]
+ ],
+ "26": [
+  14,
+  [
+   "Intervención de la protección de ocupantes proactiva"
+  ]
+ ],
+ "27": [
+  14,
+  [
+   "Final de cola de atasco delante"
+  ]
+ ],
+ "28": [
+  14,
+  [
+   "Intervención de sistema de asistencia en el vehículo precedente"
+  ]
+ ],
+ "29": [
+  14,
+  [
+   "Accidente delante"
+  ]
+ ],
+ "30": [
+  14,
+  [
+   "Vehículos de emergencias interviniendo"
+  ]
+ ],
+ "31": [
+  14,
+  [
+   "Se detecta distracción continuada",
+   "Riesgo muy elevado para la circulación"
+  ]
+ ],
+ "33": [
+  14,
+  [
+   "Cansancio acuciante detectado",
+   "Riesgo muy elevado para la circulación"
+  ]
+ ],
+ "35": [
+  15,
+  [
+   "Testigo de advertencia central"
+  ]
+ ],
+ "36": [
+  15,
+  [
+   "Sistema de airbags o de los pretensores de los cinturones desactivado con un equipo de diagnosis",
+   "Avería en el sistema de airbags o de los pretensores de los cinturones",
+   "Comprobación del funcionamiento del testigo de control del airbag"
+  ]
+ ],
+ "39": [
+  15,
+  [
+   "Protección de ocupantes proactiva no disponible o con funcionamiento limitado"
+  ]
+ ],
+ "42": [
+  15,
+  [
+   "Funcionamiento limitado del sistema de llamada de emergencia",
+   "Avería en el sistema de llamada de emergencia",
+   "Servicio de llamada de emergencia limitado",
+   "Avería en el Servicio de llamada de emergencia"
+  ]
+ ],
+ "46": [
+  15,
+  [
+   "Avería en el freno de estacionamiento electrónico",
+   "Avería en el servofreno electromecánico"
+  ]
+ ],
+ "48": [
+  15,
+  [
+   "Comprobar las pastillas de freno"
+  ]
+ ],
+ "49": [
+  15,
+  [
+   "Frenos demasiado calientes"
+  ]
+ ],
+ "50": [
+  15,
+  [
+   "Programa electrónico de estabilización (ESC) regulando",
+   "Regulación antipatinaje en aceleración (ASR) regulando",
+   "Avería en el programa electrónico de estabilización (ESC)"
+  ]
+ ],
+ "53": [
+  15,
+  [
+   "ESC Sport conectado",
+   "Programa electrónico de estabilización (ESC) desconectado",
+   "Regulación antipatinaje en aceleración (ASR) desconectada"
+  ]
+ ],
+ "56": [
+  15,
+  [
+   "Avería en el sistema antibloqueo de frenos (ABS)"
+  ]
+ ],
+ "57": [
+  15,
+  [
+   "Nivel de aceite del motor demasiado bajo",
+   "Nivel de aceite del motor demasiado alto"
+  ]
+ ],
+ "59": [
+  15,
+  [
+   "Avería en el sistema del aceite del motor"
+  ]
+ ],
+ "60": [
+  15,
+  [
+   "Depósito de combustible casi vacío"
+  ]
+ ],
+ "61": [
+  15,
+  [
+   "Asistente de conducción (Travel Assist) no disponible",
+   "Función de cambio de carril asistido no disponible"
+  ]
+ ],
+ "63": [
+  16,
+  [
+   "Avería en el alumbrado del vehículo"
+  ]
+ ],
+ "64": [
+  16,
+  [
+   "Luz trasera antiniebla encendida"
+  ]
+ ],
+ "65": [
+  16,
+  [
+   "Avería en el sensor de lluvia y de luz"
+  ]
+ ],
+ "66": [
+  16,
+  [
+   "Avería en el limpiacristales"
+  ]
+ ],
+ "67": [
+  16,
+  [
+   "Nivel del líquido lavacristales demasiado bajo"
+  ]
+ ],
+ "68": [
+  16,
+  [
+   "Avería en la dirección"
+  ]
+ ],
+ "69": [
+  16,
+  [
+   "Presión de los neumáticos baja",
+   "Avería en el sistema de control de la presión de los neumáticos"
+  ]
+ ],
+ "71": [
+  16,
+  [
+   "Avería en la gestión del motor"
+  ]
+ ],
+ "75": [
+  16,
+  [
+   "Potencia limitada"
+  ]
+ ],
+ "77": [
+  16,
+  [
+   "Sensores de los sistemas de asistencia al conductor con visibilidad limitada o nula"
+  ]
+ ],
+ "78": [
+  16,
+  [
+   "Asistente de frenada de emergencia (Front Assist) no disponible"
+  ]
+ ],
+ "79": [
+  16,
+  [
+   "Asistente de aviso de salida del carril (Lane Assist) desconectado"
+  ]
+ ],
+ "80": [
+  16,
+  [
+   "Asistente de frenada de emergencia (Front Assist) desconectado"
+  ]
+ ],
+ "81": [
+  16,
+  [
+   "Limitador de velocidad no disponible"
+  ]
+ ],
+ "82": [
+  16,
+  [
+   "Regulador de velocidad no disponible"
+  ]
+ ],
+ "83": [
+  16,
+  [
+   "Control de crucero adaptativo (ACC) no disponible"
+  ]
+ ],
+ "84": [
+  16,
+  [
+   "Asistente para emergencias (Emergency Assist) no disponible"
+  ]
+ ],
+ "85": [
+  16,
+  [
+   "Asistente de aviso de salida del carril (Lane Assist) no disponible"
+  ]
+ ],
+ "86": [
+  16,
+  [
+   "Asistente de aviso de salida del carril (Lane Assist) regulando"
+  ]
+ ],
+ "87": [
+  16,
+  [
+   "Avería en el asistente de cambio de carril (Side Assist)"
+  ]
+ ],
+ "88": [
+  16,
+  [
+   "Avería en el sistema de advertencia de apertura de puertas"
+  ]
+ ],
+ "89": [
+  16,
+  [
+   "Avería en el sistema de escape"
+  ]
+ ],
+ "90": [
+  17,
+  [
+   "Filtro de partículas saturado de hollín"
+  ]
+ ],
+ "91": [
+  17,
+  [
+   "Régimen del motor limitado"
+  ]
+ ],
+ "92": [
+  17,
+  [
+   "Estado de carga de la batería de 12 voltios insuficiente",
+   "Avería en la alimentación de energía de 12 voltios"
+  ]
+ ],
+ "96": [
+  17,
+  [
+   "Cambio en funcionamiento de emergencia",
+   "Avería en el cambio",
+   "¡Peligro de que el vehículo salga rodando! No es posible engranar la posición P",
+   "Avería en la palanca selectora",
+   "Cambio sobrecalentado"
+  ]
+ ],
+ "101": [
+  17,
+  [
+   "Avería en la suspensión adaptativa (DCC)"
+  ]
+ ],
+ "102": [
+  17,
+  [
+   "Enganche del dispositivo de remolque sin bloquear"
+  ]
+ ],
+ "103": [
+  17,
+  [
+   "Llave del vehículo fuera de este"
+  ]
+ ],
+ "104": [
+  17,
+  [
+   "Avería en el asistente de salida del aparcamiento"
+  ]
+ ],
+ "105": [
+  17,
+  [
+   "Sistema de advertencia de cansancio no disponible"
+  ]
+ ],
+ "106": [
+  17,
+  [
+   "Sistema de advertencia de falta de atención no disponible"
+  ]
+ ],
+ "107": [
+  17,
+  [
+   "Asistente de señales de tráfico no disponible"
+  ]
+ ],
+ "108": [
+  17,
+  [
+   "Final de cola de atasco delante"
+  ]
+ ],
+ "109": [
+  17,
+  [
+   "Accidente delante"
+  ]
+ ],
+ "110": [
+  17,
+  [
+   "Obras delante"
+  ]
+ ],
+ "111": [
+  17,
+  [
+   "Vehículos de emergencias interviniendo"
+  ]
+ ],
+ "112": [
+  17,
+  [
+   "Vehículo inmovilizado o avería delante"
+  ]
+ ],
+ "113": [
+  17,
+  [
+   "¡Pise el pedal del freno!"
+  ]
+ ],
+ "114": [
+  17,
+  [
+   "Función Auto Hold activa"
+  ]
+ ],
+ "115": [
+  17,
+  [
+   "Intermitentes"
+  ]
+ ],
+ "116": [
+  17,
+  [
+   "Intermitente del remolque"
+  ]
+ ],
+ "119": [
+  18,
+  [
+   "El regulador de velocidad está conectado y la regulación está activa."
+  ]
+ ],
+ "120": [
+  18,
+  [
+   "Limitador de velocidad conectado, regulación activa"
+  ]
+ ],
+ "121": [
+  18,
+  [
+   "Asistente de aviso de salida del carril (Lane Assist) listo para regular"
+  ]
+ ],
+ "122": [
+  18,
+  [
+   "Asistente de conducción (Travel Assist) activo"
+  ]
+ ],
+ "123": [
+  18,
+  [
+   "Control de crucero adaptativo (ACC) regulando, ningún vehículo detectado por delante"
+  ]
+ ],
+ "124": [
+  18,
+  [
+   "Control de crucero adaptativo (ACC) regulando, vehículo detectado por delante"
+  ]
+ ],
+ "125": [
+  18,
+  [
+   "Regulación a causa de una limitación de velocidad, ejemplo"
+  ]
+ ],
+ "126": [
+  18,
+  [
+   "Regulación a causa de una curva a la izquierda"
+  ]
+ ],
+ "127": [
+  18,
+  [
+   "Regulación a causa de una curva a la derecha"
+  ]
+ ],
+ "128": [
+  18,
+  [
+   "Regulación a causa de una rotonda"
+  ]
+ ],
+ "129": [
+  18,
+  [
+   "Regulación a causa de un cruce"
+  ]
+ ],
+ "130": [
+  18,
+  [
+   "Regulación a causa del fin de una limitación de velocidad"
+  ]
+ ],
+ "131": [
+  18,
+  [
+   "Regulación a causa del final de un atasco"
+  ]
+ ],
+ "132": [
+  18,
+  [
+   "Luz de carretera o ráfagas de luz"
+  ]
+ ],
+ "133": [
+  18,
+  [
+   "Asistente de luz de carretera conectado"
+  ]
+ ],
+ "134": [
+  18,
+  [
+   "Función Auto Hold activada"
+  ]
+ ],
+ "135": [
+  18,
+  [
+   "Regulador de velocidad conectado, pero regulación inactiva"
+  ]
+ ],
+ "136": [
+  18,
+  [
+   "Limitador de velocidad conectado, regulación no activa"
+  ]
+ ],
+ "137": [
+  18,
+  [
+   "Control de crucero adaptativo (ACC) no está regulando, vehículo detectado por delante"
+  ]
+ ],
+ "138": [
+  18,
+  [
+   "Control de crucero adaptativo (ACC) no está regulando, ningún vehículo detectado por delante"
+  ]
+ ],
+ "139": [
+  18,
+  [
+   "Asistente de aviso de salida del carril (Lane Assist) no listo para regular"
+  ]
+ ],
+ "140": [
+  18,
+  [
+   "Asistente de conducción (Travel Assist) pasivo, control de crucero adaptativo activo y función de guiado adaptativo en carril pasiva"
+  ]
+ ],
+ "141": [
+  18,
+  [
+   "Asistente de conducción (Travel Assist) desconectado"
+  ]
+ ],
+ "142": [
+  18,
+  [
+   "Temperatura exterior inferior a +4 °C (+39 °F)"
+  ]
+ ],
+ "143": [
+  18,
+  [
+   "Servicio necesario"
+  ]
+ ],
+ "144": [
+  18,
+  [
+   "Cansancio detectado"
+  ]
+ ],
+ "145": [
+  19,
+  [
+   "Conductor distraído"
+  ]
+ ],
+ "146": [
+  19,
+  [
+   "Asistente de señales de tráfico desactivado parcialmente"
+  ]
+ ],
+ "148": [
+  19,
+  [
+   "Asistente de luz de carretera (Light Assist) activo"
+  ]
+ ],
+ "149": [
+  19,
+  [
+   "Tome el control de la dirección"
+  ]
+ ],
+ "157": [
+  19,
+  [
+   "Asistente de frenada de emergencia (Front Assist) conectándose"
+  ]
+ ],
+ "158": [
+  19,
+  [
+   "Advertencia de la distancia"
+  ]
+ ],
+ "159": [
+  19,
+  [
+   "Perfil de conducción Eco"
+  ]
+ ],
+ "160": [
+  19,
+  [
+   "Perfil de conducción Comfort"
+  ]
+ ],
+ "161": [
+  19,
+  [
+   "Perfil de conducción Sport"
+  ]
+ ],
+ "162": [
+  19,
+  [
+   "Perfil de conducción Individual"
+  ]
+ ],
+ "163": [
+  19,
+  [
+   "Estado de carga de la batería del teléfono móvil"
+  ]
+ ],
+ "164": [
+  19,
+  [
+   "Referencia a información en el manual de instrucciones"
+  ]
+ ],
+ "165": [
+  19,
+  [
+   "Dirección de la que viene el vehículo de emergencias"
+  ]
+ ],
+ "166": [
+  19,
+  [
+   "Retire el pie del acelerador"
+  ]
+ ],
+ "167": [
+  19,
+  [
+   "Salida de autovía más adelante"
+  ]
+ ],
+ "168": [
+  19,
+  [
+   "Pendiente descendente más adelante"
+  ]
+ ],
+ "169": [
+  19,
+  [
+   "Rotonda más adelante"
+  ]
+ ],
+ "170": [
+  19,
+  [
+   "Cruce más adelante"
+  ]
+ ],
+ "171": [
+  19,
+  [
+   "Curva a la izquierda más adelante"
+  ]
+ ],
+ "172": [
+  20,
+  [
+   "Curva a la derecha más adelante"
+  ]
+ ],
+ "173": [
+  20,
+  [
+   "Final de cola de atasco delante"
+  ]
+ ],
+ "174": [
+  20,
+  [
+   "Limitación de velocidad más adelante (ejemplo)"
+  ]
+ ],
+ "175": [
+  20,
+  [
+   "Fin de una limitación de velocidad más adelante"
+  ]
+ ],
+ "176": [
+  20,
+  [
+   "Vehículo por delante"
+  ]
+ ],
+ "177": [
+  20,
+  [
+   "Calefacción del volante"
+  ]
+ ],
+ "178": [
+  20,
+  [
+   "Aviso sobre el asiento trasero silenciado"
+  ]
+ ],
+ "179": [
+  20,
+  [
+   "Teléfono móvil conectado mediante Bluetooth®"
+  ]
+ ]
+}

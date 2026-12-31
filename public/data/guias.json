@@ -1,0 +1,209 @@
+{
+ "largas": [
+  "Luces largas",
+  "173",
+  "173",
+  "Úsalas solo si no deslumbras. Con el encendido conectado, enciende la luz de cruce.",
+  "Empuja la palanca izquierda hacia delante desde el centro. Verás un faro azul.",
+  "Para apagarlas, tira de la palanca desde el centro hacia ti. Comprueba que desaparece el faro azul."
+ ],
+ "modo": [
+  "Luces de cruce y automáticas",
+  "171, 187",
+  "171",
+  "Conecta el encendido. Busca MODE en el panel situado a la izquierda del volante.",
+  "Pulsa MODE varias veces hasta que se ilumine el símbolo de cruce o AUTO.",
+  "En AUTO el coche responde a la luz ambiental. Si hay niebla o poca visibilidad, elige la luz de cruce manualmente."
+ ],
+ "giro": [
+  "Intermitentes",
+  "170",
+  "170",
+  "Con el encendido conectado, localiza la palanca izquierda.",
+  "Súbela para indicar un giro a la derecha o bájala para girar a la izquierda.",
+  "Devuélvela al centro para apagar el intermitente."
+ ],
+ "lluvia": [
+  "Limpiaparabrisas",
+  "193–194",
+  "193",
+  "Con el capó cerrado y el cristal libre de hielo, busca la palanca derecha.",
+  "Elige B para barrido intermitente o sensor de lluvia, C para lento o D para rápido.",
+  "Para lavar el parabrisas, tira de la palanca hacia ti. Evita hacerlo si puede congelarse el líquido.",
+  "Para apagar el barrido, vuelve a la posición A."
+ ],
+ "vaho": [
+  "Desempañar el parabrisas",
+  "171, 211–212",
+  "171",
+  "Localiza el dibujo de un parabrisas con flechas y la palabra MAX, abajo a la izquierda.",
+  "Pulsa MAX. El ventilador soplará más fuerte y el aire perderá humedad.",
+  "Espera hasta ver con claridad por todos los cristales antes de circular."
+ ],
+ "temp": [
+  "Calefacción y aire acondicionado",
+  "205–209",
+  "7",
+  "Abre el menú de climatización en la pantalla central.",
+  "Elige la temperatura con el control táctil bajo la pantalla. El valor se ve en el borde inferior.",
+  "Selecciona AUTO para mantenerla. Para enfriar y quitar humedad, activa A/C.",
+  "Si cambias la velocidad del ventilador a mano, se desactiva el modo automático."
+ ],
+ "asiento": [
+  "Ajustar el asiento manual",
+  "154–155",
+  "155",
+  "Con el coche parado, tira de la palanca 4 para deslizar el asiento. Suéltala y comprueba que encaja.",
+  "Mueve la palanca 3 para subir o bajar el asiento.",
+  "Sin apoyarte en el respaldo, gira la rueda 2 para ajustar su inclinación."
+ ],
+ "calor": [
+  "Calentar el asiento",
+  "213–215",
+  "7",
+  "Si percibes mal el dolor o la temperatura, no uses esta función. El asiento debe estar seco, libre de objetos y sin fundas.",
+  "Pulsa el símbolo del asiento calefactado en la parte inferior de la pantalla. Empieza al máximo.",
+  "Vuelve a pulsar para bajar de nivel hasta apagarlo."
+ ],
+ "techo": [
+  "Luz de lectura del techo",
+  "192",
+  "192",
+  "Toca la superficie de la luz que quieras encender.",
+  "Mantén el dedo encima hasta alcanzar el brillo deseado.",
+  "Toca de nuevo para apagarla."
+ ],
+ "espejo": [
+  "Retrovisores exteriores",
+  "201",
+  "201",
+  "Con el coche parado y el encendido conectado, busca el mando redondo de la puerta.",
+  "Gíralo hasta L para el espejo izquierdo o R para el derecho.",
+  "Inclina el mando en la dirección que necesites para ajustar el espejo."
+ ],
+ "volante": [
+  "Ajustar el volante",
+  "152–153",
+  "7",
+  "Con el coche parado, baja la palanca situada debajo del volante, marcada con el 14.",
+  "Ajusta el volante para sujetarlo como si fueran las nueve y cuarto, con los brazos algo flexionados.",
+  "Sube la palanca con fuerza hasta que quede a ras. Comprueba que queda bloqueado."
+ ],
+ "llave": [
+  "Abrir y cerrar el coche",
+  "115, 135",
+  "115",
+  "Pulsa el candado abierto, número 1. Dos pulsaciones desbloquean todo el coche.",
+  "Para bloquearlo, comprueba que no quede nadie dentro y cierra puertas, capó y maletero.",
+  "Pulsa el candado cerrado, número 3. Comprueba que los intermitentes parpadean una vez."
+ ],
+ "maleta": [
+  "Desbloquear el maletero",
+  "115",
+  "115",
+  "Comprueba que hay espacio y que nadie está junto al portón.",
+  "Mantén brevemente pulsada la tecla 2 de la llave. Los intermitentes parpadean dos veces."
+ ],
+ "freno": [
+  "Poner y quitar el freno de mano",
+  "343–344",
+  "344",
+  "Para ponerlo, con el coche detenido, mantén pisado el freno y selecciona P en el cambio automático.",
+  "Tira de la tecla del freno y mantenla levantada. Comprueba que la P roja queda fija, sin avisos de avería.",
+  "Para quitarlo, conecta el encendido y mantén pisado el pedal del freno.",
+  "Presiona la tecla hacia abajo. Comprueba que la luz roja se apaga. Mantén el pedal pisado para evitar que el coche ruede."
+ ],
+ "aparcar": [
+  "Aparcar y apagar el coche",
+  "343–344",
+  "10",
+  "Con el coche detenido, mantén el freno pisado.",
+  "Selecciona P en el cambio automático.",
+  "Activa el freno de estacionamiento. En pendiente, orienta las ruedas hacia el bordillo.",
+  "Apaga el motor y el encendido. Comprueba que la P roja del freno está fija y no hay avisos.",
+  "Si el coche está inmovilizado, suelta el pedal. Vigila el tráfico antes de salir.",
+  "Llévate las llaves y cierra el coche sin dejar a nadie dentro."
+ ],
+ "hold": [
+  "Auto Hold en una parada",
+  "350–351",
+  "350",
+  "Con la puerta cerrada y el motor en marcha, pisa el freno. En punto muerto el coche no queda retenido.",
+  "Pulsa Auto Hold. Si aparece en gris, está preparado pero todavía no retiene el coche.",
+  "Con el coche frenado, comprueba que el indicador está verde. Solo entonces indica que lo retiene. Al iniciar la marcha deja de retenerlo.",
+  "Para desactivarlo, mantén el freno pisado y vuelve a pulsar. Para aparcar usa siempre el freno de estacionamiento."
+ ],
+ "cambio": [
+  "Cambio automático y posición P",
+  "252–253",
+  "252",
+  "El número 2 es el selector. Comprueba en el cuadro qué posición está elegida.",
+  "El número 1 bloquea el cambio en P. Úsalo solo con el coche totalmente parado y el freno pisado.",
+  "Al aparcar, activa también el freno de estacionamiento."
+ ],
+ "camara": [
+  "Cámara y sensores de aparcamiento",
+  "352, 356, 361",
+  "7",
+  "Comprueba todo el entorno. Los sensores y la cámara pueden pasar por alto obstáculos y personas.",
+  "Con el coche detenido y frenado, al seleccionar marcha atrás aparece la imagen si hay cámara.",
+  "Los segmentos de colores y los pitidos avisan de obstáculos. Detente si hay dudas y comprueba el espacio directamente."
+ ],
+ "acc": [
+  "Control de velocidad adaptativo",
+  "300–304",
+  "303",
+  "El ACC ayuda a regular velocidad y distancia. Debes seguir atento y preparado para frenar.",
+  "Identifica MODE en el lado izquierdo del volante. Permite seleccionar ACC. Comprueba la selección en el cuadro.",
+  "Seleccionar el sistema no garantiza que esté regulando. Revisa sus límites en el manual de tu coche antes de usarlo."
+ ],
+ "radio": [
+  "Escuchar la radio",
+  "464–466",
+  "7",
+  "Abre Radio en la pantalla central.",
+  "Elige el tipo de recepción, por ejemplo FM.",
+  "Busca y toca una emisora en la lista."
+ ],
+ "audio": [
+  "Volumen y llamadas",
+  "7–8, 491",
+  "7",
+  "Localiza los mandos del volante marcados con el 4. Permiten ajustar el volumen.",
+  "También puedes ajustar el volumen bajo la pantalla, en la zona 8.",
+  "Con el móvil conectado puedes aceptar llamadas desde el volante si tienes ese mando."
+ ],
+ "movil": [
+  "Conectar el móvil por Bluetooth",
+  "491–492",
+  "7",
+  "Con el coche aparcado, activa Bluetooth y la visibilidad en tu móvil.",
+  "Inicia el emparejamiento desde el menú de teléfono del coche.",
+  "Busca el nombre del coche entre los dispositivos del móvil y selecciónalo.",
+  "Comprueba que los códigos coinciden y confirma los avisos en ambas pantallas."
+ ],
+ "apps": [
+  "Apple CarPlay y Android Auto",
+  "505–507",
+  "7",
+  "Abre App-Connect en la pantalla central con el coche aparcado.",
+  "Conecta un móvil compatible por USB de datos. Para la opción inalámbrica, si existe, activa Bluetooth y wifi.",
+  "Elige CarPlay o Android Auto según tu teléfono y revisa los permisos que aparecen."
+ ],
+ "ruta": [
+  "Poner un destino",
+  "485",
+  "7",
+  "Con el coche estacionado, abre la búsqueda de Navegación.",
+  "Introduce la dirección con la localidad y elige el resultado correcto.",
+  "Revisa la dirección completa antes de pulsar Iniciar."
+ ],
+ "cuadro": [
+  "Mensajes en el cuadro digital",
+  "13, 21–30",
+  "7",
+  "Mira la pantalla detrás del volante, en la zona 6. Algunos símbolos aparecen durante la comprobación inicial y después se apagan.",
+  "Si queda algún aviso, lee el texto completo. Puede haber varios mensajes que se alternan.",
+  "Con el coche parado, consulta Estado vehículo o Vehículo para revisar los avisos."
+ ]
+}
