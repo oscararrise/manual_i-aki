@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103cc6">
+<title>Mi Yamaha · La guía de Iñaki</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon192.png">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#103cc6;--ink:#10213e;--line:#d5deed;background:#f2f5fa;color:var(--ink);font:28px/1.35 Arial,sans-serif}
+body,h1,p{margin:0}body{padding-bottom:130px}header{background:white;border-bottom:1px solid var(--line)}
+.wrap,main,nav{width:min(1120px,94%);margin:auto}
+.wrap,.brand,button,nav,.row{display:flex;align-items:center;gap:14px}
+.wrap{justify-content:space-between;min-height:84px}.brand{font-weight:900;font-style:italic;letter-spacing:-1px}.brand img{width:50px}
+small,.tag{font:bold 18px/1.3 Arial;color:#445675}.tag{color:var(--blue);letter-spacing:2px;text-transform:uppercase}
+main{padding-top:24px}button{background:white;color:var(--ink);font:bold 1rem/1.18 Arial;min-height:88px;border:2px solid var(--line);border-radius:20px;padding:14px 22px;cursor:pointer;text-align:left;overflow-wrap:anywhere;justify-content:center}
+button:hover{border-color:var(--blue)}button:active{transform:scale(.98)}:focus-visible{outline:5px solid #e07900;outline-offset:2px}
+svg{width:1.28rem;height:1.28rem;flex:none;color:var(--blue)}
+.hero,article{background:white;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(120deg,#fff 40%,#e0ecff);align-items:center}
+.intro{padding:32px 0 32px 34px;z-index:1}
+h1{font-size:1.71rem;letter-spacing:-1.6px;line-height:1.1;margin:10px 0 14px;overflow-wrap:anywhere}
+.primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 6px 12px #163ebe22}
+.primary svg{color:white}.primary:hover{background:#082da6}.intro button{margin-top:24px;width:100%}
+.photo{display:block;background:transparent;border:none;text-align:center;padding:0 0 14px;width:100%;mix-blend-mode:multiply}.photo img{display:block;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.grid button{justify-content:start;min-height:104px;box-shadow:0 4px 8px #10213e06}
+.grid button:after,.intro button:after{content:'›';margin-left:auto;font-size:1.35rem}
+.grid span{border-radius:14px;display:grid;place-items:center;background:#edf3ff;padding:11px}
+.grid button:last-child span{background:#e2f6ef}.grid button:last-child svg{color:#006246}
+footer{position:fixed;bottom:0;background:white;left:0;right:0;border-top:1px solid var(--line);padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:3}
+nav button{flex:1;font-size:.81rem;padding:6px;gap:8px}nav button:nth-child(3){background:#e9efff;color:var(--blue)}
+article{text-align:center;padding:28px;max-width:900px;margin:auto}article p{max-width:740px;margin:18px auto}.row{flex-wrap:wrap;justify-content:center;margin-top:22px}.row button{flex:auto}
+.picture{background:#edf4ff;border:0;margin:20px auto;width:100%;min-height:180px;color:var(--blue);font-size:4rem}.picture svg{height:135px;width:135px}
+.note{display:block;text-align:center;margin:20px auto;max-width:850px;line-height:1.5}
+dialog{border:none;border-radius:22px;width:min(94%,880px);color:inherit;text-align:center}dialog::backdrop{background:#061633bb}dialog img{width:100%}dialog svg{width:55%;height:40vh}dialog button{margin:8px auto}dialog strong{font-size:5rem}
+[hidden]{display:none!important}.big{font-size:34px}.ok{background:#d9f6ec;color:#07543a;border-color:#087455}
+#voice{background:#fff;max-height:52vh;overflow:auto}#voice .row{margin:0 auto 8px;max-width:900px}
+@media(max-width:850px){
+.hero,.grid{grid-template-columns:1fr}.intro{display:contents}.intro>div{padding:22px 18px 0}.intro button{order:3;margin:10px auto 16px;width:94%;font-size:.92rem}.photo{padding:0}.photo img{max-height:240px;object-fit:contain}.wrap{min-height:68px}.brand{font-size:22px}.brand img{width:40px}header small{font-size:15px;text-align:right}main{padding-top:12px}nav{gap:4px;width:99%}nav button{flex-direction:column;font-size:clamp(15px,4.6vw,22px);padding:4px 0;border-radius:14px;gap:4px}nav svg{width:31px;height:31px}h1{font-size:1.36rem}.grid button,article{padding:16px}.grid span{padding:5px}.grid button{font-size:.94rem}.intro p{font-size:1rem}.row{gap:8px}.tag,small{font-size:16px}.photo small{display:block}.grid{gap:10px}.picture{min-height:135px}.picture svg{height:100px}body{padding-bottom:155px}}
+@media(max-height:500px){footer{position:static}body{padding-bottom:0}}
+</style>
+<header><div class="wrap"><div class="brand"><img src="icon.svg" alt="">MI YAMAHA</div><small>La guía de Iñaki</small></div></header>
+<main id="app" tabindex="-1"></main>
+<footer><div id="voice" hidden><div class="row"><button onclick="readAloud()">Repetir</button><button id="pause" onclick="togglePause()">Pausar</button><button id="speed" onclick="slowDown()">Más despacio</button><button onclick="silence()">Cerrar</button></div><div role="status" id="status"></div></div><nav></nav></footer>
+<dialog id="zoom"><div id="detail"></div><button class="primary" onclick="zoom.close()">Cerrar</button></dialog>
+<script>
+const paths={
+home:'M3 11 12 3 21 11V21H15V14H9V21H3Z',
+back:'M21 12H3M11 4 3 12 11 20',
+voice:'M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20',
+font:'M2 19 8 4 14 19M4 14H12M16 9H23M19.5 5.5V12.5',
+power:'M12 2V11M6 5A9 9 0 1 0 18 5',
+controls:'M3 6H8M13 6H21M3 18H13M18 18H21M8 3H13V9H8ZM13 15H18V21H13Z',
+gear:'M5 4V20M12 4V20M19 4V12H5M3 4H7M10 4H14M17 4H21',
+brake:'M12 5A7 7 0 1 0 12.01 5M4 5Q-1 12 4 19M20 5Q25 12 20 19M12 9V13M12 16V16.1',
+help:'M12 2A10 10 0 1 0 12.01 2M9 9C9 4 17 5 15 10L12 13V14M12 18V18.1',
+book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+key:'M14 4A5 5 0 1 1 12 12L4 20H2V16L10 8A5 5 0 0 1 14 4',
+sun:'M12 7A5 5 0 1 0 12.01 7M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
+helmet:'M3 15V12A9 9 0 0 1 21 12V19H11L9 16H16L14 12H3Z',
+people:'M8 3A3 3 0 1 0 8.01 3M2 20V17A6 6 0 0 1 14 17V20M17 4A3 3 0 0 1 17 10M17 12Q22 12 22 20',
+screen:'M2 5H22V18H2ZM6 14L10 9 14 14M18 10V14',
+stop:'M7 2H17L22 7V17L17 22H7L2 17V7ZM8 8H16V16H8Z',
+light:'M2 7Q15 1 12 17Q6 20 2 16ZM16 7H22M16 12H22M16 17H22',
+sound:'M3 10V14M7 6V18M12 2V22M17 6V18M21 10V14',
+hand:'M6 14V6Q8 3 9 6V12V3Q11 1 12 3V12V4Q15 2 15 5V13V7Q18 5 18 8V16Q17 23 10 22L2 14Q2 11 6 14Z'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'
+const app=document.querySelector('main'),voice=document.querySelector('#voice'),speech=window.speechSynthesis
+const topics=['Cómo encender mi Yamaha','Conoce los botones','Aprende las marchas','Cómo avanzar y frenar','Cómo apagarla','No consigo arrancarla','Practica en casa']
+const symbols=['key','controls','gear','brake','power','help','book']
+const lessons=[
+[['book','Antes de arrancar','Iñaki, vamos a prepararnos sin encender el motor. Falta confirmar el manual de tu Grizzly 2027.'],['sun','Siempre al aire libre','Nunca arranques en un garaje o recinto cerrado. Los gases del motor pueden intoxicarte.'],['helmet','Protégete','Usa casco homologado, gafas, guantes, botas que cubran el tobillo, manga larga y pantalón largo.'],['people','Tu primera práctica','Hazla con un instructor cualificado, sin pasajeros, en terreno llano y despejado. Guarda el teléfono antes de conducir.'],['book','Comprueba el modelo','Pide al instructor que compare el manual con tu quad y revise contigo los mandos y las comprobaciones previas. Esta guía todavía no indica cómo arrancar.']],
+[['key','La llave','Permite controlar el contacto. Aprende estos nombres en casa, sin tocar los mandos.'],['power','Arranque','El botón de arranque sirve para poner en marcha el motor. El dibujo es orientativo.'],['stop','Parada del motor','Su función es interrumpir el funcionamiento del motor. Es distinto del freno.'],['light','Luces','El mando de luces controla la iluminación. Su forma y ubicación pueden variar.'],['screen','El cuadro','Es la pantalla donde aparecen los indicadores y avisos. Pide al instructor que te enseñe qué significa cada uno.']],
+[['P','Estacionamiento','La P identifica la posición de estacionamiento.'],['R','Marcha atrás','La R indica retroceso.'],['N','Punto muerto','La N indica que no hay una marcha de avance o retroceso engranada. El quad puede rodar.'],['H','Gama larga','La H identifica la gama larga de avance.'],['L','Gama corta','La L identifica la gama corta de avance.']],
+[['hand','El acelerador','El acelerador de pulgar es un mando de mano. No es el pedal de un coche.'],['brake','Los frenos','Las manetas y el pedal de freno sirven para reducir la velocidad. Confirma con tu instructor qué controla cada uno.'],['people','Reconoce los mandos','Con el motor apagado y el vehículo asegurado, pide al instructor que te señale los frenos y el acelerador. No los acciones.'],['sun','La primera clase','Practica solo con un instructor en una zona plana y despejada, sin pasajeros y con el móvil guardado.']],
+[['power','Apagado normal','Apagar el motor y dejar el quad estacionado son tareas distintas. Pide que te enseñen las dos antes de tu primera práctica.'],['stop','Parada de emergencia','El interruptor de parada del motor no sustituye al freno. Aprende a reconocerlo con tu instructor antes de conducir.'],['book','Antes de usar el quad','Falta comprobar el procedimiento de tu versión. Consulta el manual correspondiente y practica el apagado con el instructor.']]]
+const questions=[['screen','¿Se encendió la pantalla?'],['key','¿Estaba puesta la llave?'],['gear','¿Qué letra viste?'],['sound','¿Escuchaste algún sonido?'],['brake','¿Viste alguna luz de aviso?'],['stop','¿Reconociste el interruptor de parada?']]
+const quiz=[['¿Qué identifica el contacto?',['La llave','Las luces','El freno'],0],['¿Qué botón pone en marcha el motor?',['Luces','Arranque','Parada'],1],['¿Qué interrumpe el funcionamiento del motor?',['Cuadro','Freno','Interruptor de parada'],2],['¿Qué mando permite acelerar?',['Acelerador','Freno','Llave'],0],['¿Qué sirve para reducir la velocidad?',['Luces','Frenos','Cuadro'],1],['¿Qué letra significa estacionamiento?',['N','R','P'],2],['¿Cuál es el punto muerto?',['N','H','L'],0]]
+let t=-1,i=0,answers=[],narration='',slow=false
+function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+try{document.documentElement.classList.toggle('big',localStorage.big==='true');slow=localStorage.slow==='true'}catch{}
+function size(){save('big',document.documentElement.classList.toggle('big'));nav()}
+function nav(){document.querySelector('nav').innerHTML=btn(icon('home')+'Inicio','go(-1)')+btn(icon('back')+'Volver','back()')+btn(icon('voice')+'Escuchar','readAloud()')+btn(icon('font')+(document.documentElement.classList.contains('big')?'Reducir':'Ampliar'),'size()')}
+function back(){go(i?t:-1,Math.max(0,i-1))}
+function silence(){speech?.cancel();voice.hidden=true;document.querySelector('#status').textContent=''}
+function togglePause(){if(!speech)return;if(speech.paused){speech.resume();pause.innerText='Pausar'}else if(speech.speaking){speech.pause();pause.innerText='Seguir'}else readAloud()}
+function slowDown(){slow=!slow;save('slow',slow);readAloud()}
+function readAloud(){
+ silence();voice.hidden=false;speed.innerText=slow?'Ritmo normal':'Más despacio';pause.innerText='Pausar'
+ const error=()=>document.querySelector('#status').textContent='No hay voz disponible. Revisa la voz en español del dispositivo.'
+ if(!speech)return error()
+ let u=new SpeechSynthesisUtterance(narration);u.lang='es-ES';u.rate=slow?.62:.87
+ const v=speech.getVoices().find(v=>v.lang.replace('_','-')==='es-ES');if(v)u.voice=v
+ u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))error()};speech.resume();speech.speak(u)
+}
+function enlarge(el){detail.innerHTML=el.querySelector('img')?'<img src="grizzly.png" alt="Grizzly 700 EPS de 2024">Grizzly 700 EPS · 2024':el.innerHTML+'<p>'+app.querySelector('h1').innerText+'</p>';zoom.showModal()}
+function picture(k){return '<button class="picture" aria-label="Ampliar ilustración" onclick="enlarge(this)">'+(paths[k]?icon(k):'<strong>'+k+'</strong>')+'</button>'}
+function answer(n){answers[i]=(i===2?['P','R','N','H','L','No lo sé']:['Sí','No','No lo sé'])[n];go(5,i+1)}
+function grade(n){
+ const [q,a,c]=quiz[i];const msg=(n===c?'Muy bien, Iñaki. ':'Vamos a verlo juntos. ')+ 'La respuesta es '+a[c]+'.'
+ document.querySelectorAll('#options button').forEach((b,j)=>b.classList.toggle('ok',j===c))
+ feedback.innerText=msg;advance.hidden=false;narration=q+' '+msg;silence()
+}
+function go(topic,index=0){
+ silence();t=topic;i=index
+ if(t===-1){
+ app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="enlarge(this)"><img src="grizzly.png" alt="Ampliar foto de la Grizzly"><small>Foto de referencia · Grizzly 700 EPS 2024</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">Guía para practicar en casa. Pendiente de confirmar la versión 2027. No uses el móvil mientras conduces.<br>Foto de Yamaha Motor Europe · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
+ narration='Hola, Iñaki. Vamos a conocer tu Yamaha. Esta guía es para practicar en casa. '+topics.join('. ')
+ }else{
+ let total=[5,5,5,4,3,7,quiz.length][t],next=i+1<total?btn('Siguiente →','go('+t+','+(i+1)+')','primary'):btn('Ir al inicio','go(-1)','primary')
+ let title,body,k,options='',note='Dibujo orientativo. No representa el mando real.'
+ if(t<5){
+ ;[k,title,body]=lessons[t][i]
+ if(t===2){note='Vocabulario de la Grizzly 2022. Estas letras no simulan cambios reales.';options=lessons[2].map(([l],j)=>btn(l,'go(2,'+j+')',j===i?'primary':'')).join('')}
+ if(!t)note='Preparación sin arrancar el motor.'
+ }else if(t===5){
+ if(!i)answers=[]
+ if(i<6){[k,title]=questions[i];body='Recuerda el último intento. No vuelvas a arrancar para comprobarlo.';options=(i===2?['P','R','N','H','L','No lo sé']:['Sí','No','No lo sé']).map((a,j)=>btn(a,'answer('+j+')')).join('');next=''}
+ else{k='book';title='Para el taller';body=(answers[4]==='Sí'?'Has visto una luz de aviso. ':'')+'No insistas con el arranque. Enseña este resumen al taller Yamaha.';options='<div>'+questions.map((q,j)=>'<p>'+q[1]+' <b>'+answers[j]+'</b></p>').join('')+'</div>';note='No desmontes piezas ni anules protecciones.'}
+ }else{
+ title=quiz[i][0];k=['key','power','stop','hand','brake','gear','gear'][i];body='Elige una respuesta.';options=quiz[i][1].map((a,j)=>btn(a,'grade('+j+')')).join('');note='Práctica en casa, sin tocar el quad.'
+ }
+ app.innerHTML='<article><div class="tag">'+topics[t]+' · '+(i+1)+' de '+total+'</div><h1>'+title+'</h1>'+picture(k)+'<p>'+body+'</p><div id="options" class="row">'+options+'</div><p id="feedback" role="status"></p><small>'+note+'</small><div class="row">'+(i?btn('Anterior','back()'):'')+'<div id="advance" '+(t===6?'hidden':'')+'>'+next+'</div></div></article>'
+ narration=[title,body,document.querySelector('#options').innerText,note].join('. ')
+ }
+ window.scrollTo(0,0);app.focus({preventScroll:true})
+}
+nav();go(-1)
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+</script></html>
