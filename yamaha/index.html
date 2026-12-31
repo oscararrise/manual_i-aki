@@ -36,6 +36,15 @@ dialog{border:none;border-radius:22px;width:min(94%,880px);color:inherit;text-al
 @media(max-width:850px){
 .hero,.grid{grid-template-columns:1fr}.intro{display:contents}.intro>div{padding:22px 18px 0}.intro button{order:3;margin:10px auto 16px;width:94%;font-size:.92rem}.photo{padding:0}.photo img{max-height:240px;object-fit:contain}.wrap{min-height:68px}.brand{font-size:22px}.brand img{width:40px}header small{font-size:15px;text-align:right}main{padding-top:12px}nav{gap:4px;width:99%}nav button{flex-direction:column;font-size:clamp(15px,4.6vw,22px);padding:4px 0;border-radius:14px;gap:4px}nav svg{width:31px;height:31px}h1{font-size:1.36rem}.grid button,article{padding:16px}.grid span{padding:5px}.grid button{font-size:.94rem}.intro p{font-size:1rem}.row{gap:8px}.tag,small{font-size:16px}.photo small{display:block}.grid{gap:10px}.picture{min-height:135px}.picture svg{height:100px}body{padding-bottom:155px}}
 @media(max-height:500px){footer{position:static}body{padding-bottom:0}}
+
+.drawing{display:block;width:min(100%,480px);margin:14px auto;padding:8px;text-align:center}
+.frame{position:relative;display:block;width:100%}.frame img{display:block;filter:invert(1);width:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:16%;aspect-ratio:1;border:5px solid #003df0;box-shadow:0 0 0 2px white,inset 0 0 0 2px white;border-radius:100%}
+.pin:after{content:"";position:absolute;left:105%;top:30%;border:10px solid transparent;border-right:20px solid #003df0}
+.caution{display:block;background:#fff2cf;color:#653a00;padding:8px;margin-bottom:12px;border-radius:12px}
+#detail .frame{max-width:min(100%,105vh);margin:auto}#detail p{margin:4px}dialog{max-height:95dvh}
+#advance button{width:100%}#advance{flex:auto}
+@media(max-width:480px){.intro button{font-size:.86rem;padding:10px}.grid button{gap:9px}.brand{gap:6px;white-space:nowrap}.intro>div{min-width:0}}
 </style>
 <header><div class="wrap"><div class="brand"><img src="icon.svg" alt="">MI YAMAHA</div><small>La guía de Iñaki</small></div></header>
 <main id="app" tabindex="-1"></main>
@@ -93,8 +102,35 @@ function readAloud(){
  const v=speech.getVoices().find(v=>v.lang.replace('_','-')==='es-ES');if(v)u.voice=v
  u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))error()};speech.resume();speech.speak(u)
 }
-function enlarge(el){detail.innerHTML=el.querySelector('img')?'<img src="grizzly.png" alt="Grizzly 700 EPS de 2024">Grizzly 700 EPS · 2024':el.innerHTML+'<p>'+app.querySelector('h1').innerText+'</p>';zoom.showModal()}
-function picture(k){return '<button class="picture" aria-label="Ampliar ilustración" onclick="enlarge(this)">'+(paths[k]?icon(k):'<strong>'+k+'</strong>')+'</button>'}
+
+const drawings={180:'3-2',190:'4-1',200:'4-2',251:'4-7',310:'4-13',330:'4-15',340:'4-16',341:'4-16',342:'4-16',650:'7-6'}
+const start=[
+[180,'Conoce el manillar','Iñaki, estudia este dibujo en casa. Es de otra edición y todavía no sabemos si coincide con tu quad.'],
+[190,'La llave de contacto','El número 1 señala el contacto. ON significa conectado y OFF, desconectado.',49,65],
+[251,'El botón de arranque','Busca el número 2. Es el botón redondo que acciona el motor de arranque.',61,50],
+[251,'El interruptor de parada','El número 3 identifica la parada del motor. Es distinto del botón redondo de arranque.',59,65],
+[342,'El selector','La palanca tiene cinco letras. En este manual, N significa punto muerto y P, estacionamiento.',50,84],
+[200,'Los indicadores','Busca N y P en el cuadro. Una pantalla encendida por sí sola no indica que el motor esté en marcha.',30,67],
+[341,'El freno trasero','En el dibujo del manual, el número 1 señala la maneta del freno trasero.',40,39],
+[340,'El pedal de freno','El número 1 señala el pedal del freno trasero en este modelo.',50,72],
+[310,'El acelerador','La pequeña palanca inferior es el acelerador de pulgar. No es el botón de arranque.',60,79]]
+const prep=lessons[0]
+lessons[0]=[prep[0],prep[1],[650,...prep[2].slice(1)],prep[3],...start,prep[4]]
+const front=[330,'El freno delantero','El número 1 señala la maneta del freno delantero en el modelo del dibujo.',64,31]
+lessons[1]=[start[0],start[1],start[2],start[3],[251,'Las luces','El número 1 señala el interruptor de luces.',60,38],start[4],start[5],start[6],front,start[7],start[8]]
+lessons[3]=[start[8],front,start[6],start[7],...lessons[3].slice(2)]
+lessons[4]=[...lessons[4].slice(0,1),start[1],start[3],...lessons[4].slice(1)]
+function enlarge(el){
+ detail.innerHTML=el.classList.contains('photo')?'<img src="grizzly.png" alt="Grizzly 700 EPS de 2024">Grizzly 700 EPS · 2024':el.innerHTML+'<p>'+app.querySelector('h1').innerText+'</p>'
+ zoom.showModal()
+}
+function picture(k){
+ let ref=t===2?342:t===5?[200,190,200,0,200,251][i]:t===6?[190,251,251,310,341,342,342][i]:drawings[k]?k:0
+ if(!ref)return '<button class="picture" aria-label="Ampliar ilustración" onclick="enlarge(this)">'+icon(k)+'</button>'
+ const [,,,x,y]=lessons[t]?.[i]||[]
+ const pin=x?'<span class="pin" style="left:'+x+'%;top:'+y+'%"></span>':''
+ return '<button class="drawing" onclick="enlarge(this)" aria-label="Ampliar dibujo del manual"><span class="frame"><img src="p'+ref+'.png" alt="Ilustración del manual Yamaha, página '+drawings[ref]+'">'+pin+'</span><small>YFM7FGPW · 2006 · pág. '+drawings[ref]+' · Ampliar +</small></button>'
+}
 function answer(n){answers[i]=(i===2?['P','R','N','H','L','No lo sé']:['Sí','No','No lo sé'])[n];go(5,i+1)}
 function grade(n){
  const [q,a,c]=quiz[i];const msg=(n===c?'Muy bien, Iñaki. ':'Vamos a verlo juntos. ')+ 'La respuesta es '+a[c]+'.'
@@ -104,15 +140,15 @@ function grade(n){
 function go(topic,index=0){
  silence();t=topic;i=index
  if(t===-1){
- app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="enlarge(this)"><img src="grizzly.png" alt="Ampliar foto de la Grizzly"><small>Foto de referencia · Grizzly 700 EPS 2024</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">Guía para practicar en casa. Pendiente de confirmar la versión 2027. No uses el móvil mientras conduces.<br>Foto de Yamaha Motor Europe · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
+ app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p><small>Para estudiar en casa, sin arrancar.</small></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="enlarge(this)"><img src="grizzly.png" alt="Ampliar foto de la Grizzly"><small>Foto de referencia · Grizzly 700 EPS 2024</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">Guía para practicar en casa. Pendiente de confirmar la versión 2027. No uses el móvil mientras conduces.<br>Foto de Yamaha Motor Europe · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
  narration='Hola, Iñaki. Vamos a conocer tu Yamaha. Esta guía es para practicar en casa. '+topics.join('. ')
  }else{
- let total=[5,5,5,4,3,7,quiz.length][t],next=i+1<total?btn('Siguiente →','go('+t+','+(i+1)+')','primary'):btn('Ir al inicio','go(-1)','primary')
+ let total=lessons[t]?.length??(t===5?7:quiz.length),next=i+1<total?btn('Siguiente →','go('+t+','+(i+1)+')','primary'):btn('Ir al inicio','go(-1)','primary')
  let title,body,k,options='',note='Dibujo orientativo. No representa el mando real.'
  if(t<5){
  ;[k,title,body]=lessons[t][i]
- if(t===2){note='Vocabulario de la Grizzly 2022. Estas letras no simulan cambios reales.';options=lessons[2].map(([l],j)=>btn(l,'go(2,'+j+')',j===i?'primary':'')).join('')}
- if(!t)note='Preparación sin arrancar el motor.'
+ if(t===2){title=k+' · '+title;note='Manual YFM7FGPW de 2006. Estas letras no simulan cambios reales.';options=lessons[2].map(([l],j)=>btn(l,'go(2,'+j+')',j===i?'primary':'')).join('')}
+ if(drawings[k])note="Solo para reconocer los mandos. No los acciones."
  }else if(t===5){
  if(!i)answers=[]
  if(i<6){[k,title]=questions[i];body='Recuerda el último intento. No vuelvas a arrancar para comprobarlo.';options=(i===2?['P','R','N','H','L','No lo sé']:['Sí','No','No lo sé']).map((a,j)=>btn(a,'answer('+j+')')).join('');next=''}
@@ -120,7 +156,7 @@ function go(topic,index=0){
  }else{
  title=quiz[i][0];k=['key','power','stop','hand','brake','gear','gear'][i];body='Elige una respuesta.';options=quiz[i][1].map((a,j)=>btn(a,'grade('+j+')')).join('');note='Práctica en casa, sin tocar el quad.'
  }
- app.innerHTML='<article><div class="tag">'+topics[t]+' · '+(i+1)+' de '+total+'</div><h1>'+title+'</h1>'+picture(k)+'<p>'+body+'</p><div id="options" class="row">'+options+'</div><p id="feedback" role="status"></p><small>'+note+'</small><div class="row">'+(i?btn('Anterior','back()'):'')+'<div id="advance" '+(t===6?'hidden':'')+'>'+next+'</div></div></article>'
+ app.innerHTML='<article><small class="caution">Solo para estudiar · Sin confirmar para 2027</small><div class="tag">'+topics[t]+' · '+(i+1)+' de '+total+'</div><h1>'+title+'</h1>'+picture(k)+'<p>'+body+'</p><div id="options" class="row">'+options+'</div><p id="feedback" role="status"></p><small>'+note+'</small><div class="row">'+(i?btn('Anterior','back()'):'')+'<div id="advance" '+(t===6?'hidden':'')+'>'+next+'</div></div></article>'
  narration=[title,body,document.querySelector('#options').innerText,note].join('. ')
  }
  window.scrollTo(0,0);app.focus({preventScroll:true})
