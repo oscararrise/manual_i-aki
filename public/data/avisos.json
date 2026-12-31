@@ -25,5 +25,6 @@
 "115":["Flechas verdes","170, 180","Indican los intermitentes. Si parpadean al doble de velocidad, puede fallar una luz. Solicita una revisión."],
 "132":["Faro azul de luces largas","173","Están encendidas las largas o las ráfagas. Evita deslumbrar. Para apagar las largas tira hacia ti de la palanca izquierda desde el centro."],
 "134":["Auto Hold gris","350","Está preparado, pero no indica que el coche esté retenido. Mantén pisado el freno."],
-"143":["Llave inglesa","701–704","Comprueba qué servicio solicita el cuadro y programa la revisión con el taller."]
+"143":["Llave inglesa","701–704","Comprueba qué servicio solicita el cuadro y programa la revisión con el taller."],
+"177":["Calefacción del volante","217","El volante con ondas representa la calefacción del volante, si está equipada. El rojo indica el nivel máximo. El símbolo se vuelve blanco al apagarla."]
 }

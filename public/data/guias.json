@@ -205,5 +205,15 @@
   "Mira la pantalla detrás del volante, en la zona 6. Algunos símbolos aparecen durante la comprobación inicial y después se apagan.",
   "Si queda algún aviso, lee el texto completo. Puede haber varios mensajes que se alternan.",
   "Con el coche parado, consulta Estado vehículo o Vehículo para revisar los avisos."
+ ],
+ "calorVolante": [
+  "Calefacción del volante",
+  "217",
+  "0",
+  "Con el coche aparcado, comprueba si tienes esta función. Para usarla, el sistema de propulsión debe estar conectado.",
+  "Abre el menú de climatización en la pantalla central. Busca el símbolo del volante con ondas de calor.",
+  "Pulsa el símbolo en la pantalla o en el volante, si tiene ese mando. Empieza al nivel máximo y el símbolo aparece en rojo.",
+  "Pulsa de nuevo para bajar la intensidad. Para apagarla, sigue pulsando hasta que el símbolo se vuelva blanco.",
+  "Si vuelves a arrancar en unos diez minutos, puede recuperar el nivel anterior. Para revisar el inicio automático, busca «Calefacción del volante» en Ajustes de climatización."
  ]
 }
