@@ -65,9 +65,15 @@ body:has(#reader[open]){overflow:hidden}
 .picture{flex-direction:column}
 @media(max-width:600px),(max-height:540px){#reader[open]{padding:6px;gap:6px}#reader .bar{gap:4px}#reader button,#reader a{min-height:54px;padding:5px;font-size:17px}#reader #heading{font-size:19px}#reader small{font-size:14px}}
 @media(max-height:440px){#reader .extra button{min-height:38px}}
+@media(min-height:501px){
+ body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+ #guideScroll{flex:1;min-height:0;overflow-y:auto;scroll-padding-bottom:16px}
+ main{padding-bottom:22px}
+ footer{position:static;flex-shrink:0}
+}
 </style>
-<header><div class="wrap"><div class="brand"><img src="icon.svg" alt="">MI YAMAHA</div><small>La guía de Iñaki</small></div></header>
-<main id="app" tabindex="-1"></main>
+<div id="guideScroll"><header><div class="wrap"><div class="brand"><img src="icon.svg" alt="">MI YAMAHA</div><small>La guía de Iñaki</small></div></header>
+<main id="app" tabindex="-1"></main></div>
 <footer><div id="voice" hidden><div class="row"><button onclick="readAloud()">Repetir</button><button id="pause" onclick="togglePause()">Pausar</button><button id="speed" onclick="slowDown()">Más despacio</button><button onclick="silence()">Cerrar</button></div><div role="status" id="status"></div></div><nav></nav></footer>
 <dialog id="reader" aria-labelledby="heading">
 <div class="bar"><button class="primary" onclick="closeReader()">← Volver a la guía</button><div id="heading" aria-live="polite"></div><a id="original" target="_blank" rel="noopener">Abrir PDF ↗</a></div>
@@ -175,7 +181,7 @@ function topicPage(){
  if(t===3)return [31,33,34,34,18,76][i]
  if(t===4)return [56,56,56,56,25][i]
  if(t===5)return 159
- if(t===1&&lessons[t][i][0]===251&&i===2)return 26
+ if(t===1&&i===2)return 52
  return null
 }
 function openReader(el,num){
@@ -289,7 +295,7 @@ function go(topic,index=0){
  app.innerHTML='<article><small class="caution">Grizzly 700 FI · 2007</small><div class="tag">'+topics[t]+' · '+(i+1)+' de '+total+'</div><h1>'+title+'</h1>'+picture(k)+'<p>'+body+'</p><div id="options" class="row">'+options+'</div><p id="feedback" role="status"></p><small>'+note+'</small><div class="row">'+(i?btn('Anterior','back()'):'')+'<div id="advance" '+(t===6?'hidden':'')+'>'+next+'</div></div></article>'
  narration=[i===0?'Grizzly 700 FI, modelo 2007.':'',title,body,document.querySelector('#options').innerText,note].join('. ')
  }
- window.scrollTo(0,0);app.focus({preventScroll:true})
+ window.scrollTo(0,0);document.querySelector("#guideScroll").scrollTop=0;app.focus({preventScroll:true})
 }
 nav();go(-1)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
