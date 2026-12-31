@@ -45,10 +45,36 @@ dialog{border:none;border-radius:22px;width:min(94%,880px);color:inherit;text-al
 #detail .frame{max-width:min(100%,105vh);margin:auto}#detail p{margin:4px}dialog{max-height:95dvh}
 #advance button{width:100%}#advance{flex:auto}
 @media(max-width:480px){.intro button{font-size:.86rem;padding:10px}.grid button{gap:9px}.brand{gap:6px;white-space:nowrap}.intro>div{min-width:0}}
+
+body:has(#reader[open]){overflow:hidden}
+#reader[open]{display:flex;flex-direction:column;gap:8px;width:min(100%,1300px);max-width:100%;height:100vh;height:100dvh;max-height:100dvh;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-radius:0;background:#f2f5fa;overflow:hidden}
+#reader .bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#reader button,#reader a{margin:0;min-height:68px;padding:8px 14px;font:bold clamp(18px,2.1vw,26px)/1.1 Arial;border-radius:14px;text-align:center}
+#reader button:disabled{opacity:.42;cursor:default}
+#reader a{display:flex;align-items:center;justify-content:center;color:#103cc6}
+#reader .bar>*{flex:1}
+#reader #heading{flex:1.6;font-size:clamp(20px,2.4vw,30px);line-height:1.1}
+#reader small{font-size:clamp(15px,1.8vw,20px);display:block}
+#paper{background:white;flex:auto;overflow:auto;min-height:0;overscroll-behavior:contain;border-radius:14px}
+#paper canvas{display:block;margin:auto;cursor:zoom-in}
+#reader #loadText{margin:24px 12px;font-size:24px}
+#reader .extra{flex:0 0 auto;overflow:auto;max-height:24vh}
+#reader .extra button{background:#e2ebff;color:#113eac}
+#reader .extra:empty{display:none}
+.photo small,.drawing small,.picture small{color:#103cc6;text-decoration:underline;text-underline-offset:4px;font-size:21px}
+.picture{flex-direction:column}
+@media(max-width:600px),(max-height:540px){#reader[open]{padding:6px;gap:6px}#reader .bar{gap:4px}#reader button,#reader a{min-height:54px;padding:5px;font-size:17px}#reader #heading{font-size:19px}#reader small{font-size:14px}}
+@media(max-height:440px){#reader .extra button{min-height:38px}}
 </style>
 <header><div class="wrap"><div class="brand"><img src="icon.svg" alt="">MI YAMAHA</div><small>La guía de Iñaki</small></div></header>
 <main id="app" tabindex="-1"></main>
 <footer><div id="voice" hidden><div class="row"><button onclick="readAloud()">Repetir</button><button id="pause" onclick="togglePause()">Pausar</button><button id="speed" onclick="slowDown()">Más despacio</button><button onclick="silence()">Cerrar</button></div><div role="status" id="status"></div></div><nav></nav></footer>
+<dialog id="reader" aria-labelledby="heading">
+<div class="bar"><button class="primary" onclick="closeReader()">← Volver a la guía</button><div id="heading" aria-live="polite"></div><a id="original" target="_blank" rel="noopener">Abrir PDF ↗</a></div>
+<div id="paper" tabindex="0"><p id="loadText" role="status"></p><canvas id="sheet" hidden role="img" onclick="changeScale()"></canvas></div>
+<div id="related" class="bar extra"></div>
+<div class="bar"><button id="prevSheet" onclick="showPage(pageNo-1)">← Anterior</button><button id="scaleSheet" onclick="changeScale()">Ampliar +</button><button id="nextSheet" onclick="showPage(pageNo+1)">Siguiente →</button></div>
+</dialog>
 <dialog id="zoom"><div id="detail"></div><button class="primary" onclick="zoom.close()">Cerrar</button></dialog>
 <script>
 const paths={
@@ -139,16 +165,94 @@ lessons[4]=[
 [342,'Déjala en P','Con el pedal de freno pisado, lleva la palanca hasta P de estacionamiento. Comprueba que está bien encajada.'],
 [190,'Retira la llave','Retira la llave y comprueba que el quad queda inmóvil antes de bajar.',49,65],
 [251,'Solo en una emergencia','El interruptor número 3 corta el motor en la posición de flecha tachada. No sustituye a los frenos.',59,65]]
+
+const labels=[null,...["", "", "", "", "", "", "", "", "1-1", "1-2", "1-3", "1-4", "2-1", "2-2", "2-3", "2-4", "3-1", "3-2", "4-1", "4-2", "4-3", "4-4", "4-5", "4-6", "4-7", "4-8", "4-9", "4-10", "4-11", "4-12", "4-13", "4-14", "4-15", "4-16", "4-17", "4-18", "4-19", "4-20", "4-21", "4-22", "4-23", "4-24", "5-1", "5-2", "5-3", "5-4", "5-5", "5-6", "5-7", "5-8", "5-9", "6-1", "6-2", "6-3", "6-4", "6-5", "6-6", "6-7", "6-8", "7-1", "7-2", "7-3", "7-4", "7-5", "7-6", "7-7", "7-8", "7-9", "7-10", "7-11", "7-12", "7-13", "7-14", "7-15", "7-16", "7-17", "7-18", "7-19", "7-20", "7-21", "7-22", "7-23", "7-24", "7-25", "7-26", "7-27", "7-28", "7-29", "7-30", "7-31", "7-32", "7-33", "7-34", "8-1", "8-2", "8-3", "8-4", "8-5", "8-6", "8-7", "8-8", "8-9", "8-10", "8-11", "8-12", "8-13", "8-14", "8-15", "8-16", "8-17", "8-18", "8-19", "8-20", "8-21", "8-22", "8-23", "8-24", "8-25", "8-26", "8-27", "8-28", "8-29", "8-30", "8-31", "8-32", "8-33", "8-34", "8-35", "8-36", "8-37", "8-38", "8-39", "8-40", "8-41", "8-42", "8-43", "8-44", "8-45", "8-46", "8-47", "8-48", "8-49", "8-50", "8-51", "8-52", "8-53", "8-54", "8-55", "8-56", "8-57", "8-58", "8-59", "8-60", "8-61", "8-62", "8-63", "8-64", "8-65", "8-66", "8-67", "9-1", "9-2", "9-3", "10-1", "10-2", "10-3", "10-4", "10-5", "11-1", "11-2", "11-3", "11-4", "11-5", "11-6", "11-7", "11-8", "11-9", "", "", "", "", "", ""]]
+const reader=document.querySelector('#reader'),paper=document.querySelector('#paper'),sheet=document.querySelector('#sheet')
+let pdfPromise,pageNo,sourcePage,procedurePage,drawId=0,largePage=false,sourceButton
+function topicPage(){
+ if(t===0)return [18,12,65,43,44,52,52,53,53,53,53,53,53,53,56][i]
+ if(t===2)return 54
+ if(t===3)return [31,33,34,34,18,76][i]
+ if(t===4)return [56,56,56,56,25][i]
+ if(t===5)return 159
+ if(t===1&&lessons[t][i][0]===251&&i===2)return 26
+ return null
+}
+function openReader(el,num){
+ silence();sourceButton=el;sourcePage=num;procedurePage=topicPage();largePage=false
+ reader.showModal()
+ history.pushState({manual:true},'','#manual')
+ showPage(num)
+}
+function closeReader(){
+ if(!reader.open)return
+ reader.close();drawId++
+ if(history.state?.manual)history.back()
+}
+reader.addEventListener('cancel',e=>{e.preventDefault();closeReader()})
+window.addEventListener('popstate',()=>{if(reader.open){reader.close();drawId++}})
+function changeScale(){
+ largePage=!largePage
+ sheet.style.width=largePage?'max(160%, 1150px)':'100%'
+ sheet.style.cursor=largePage?'zoom-out':'zoom-in'
+ scaleSheet.innerText=largePage?'Reducir −':'Ampliar +'
+ paper.scrollTo(0,0)
+}
+async function loadBook(){
+ const lib=await import('./pdf.min.mjs')
+ lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.min.mjs',location.href).href
+ const file=await fetch('./manual.pdf')
+ if(!file.ok)throw Error('PDF')
+ return lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),useWasm:false,isEvalSupported:false}).promise
+}
+async function showPage(n){
+ if(!reader.open||n<1||n>=labels.length)return
+ const token=++drawId
+ pageNo=n
+ heading.innerHTML=(labels[n]?'Página '+labels[n]:'Manual Yamaha')+'<small>Inglés · '+n+' de '+(labels.length-1)+'</small>'
+ original.href='./manual.pdf#page='+n
+ prevSheet.disabled=n===1;nextSheet.disabled=n===labels.length-1
+ let links=[]
+ if(n!==sourcePage)links.push(btn('Volver a la página '+labels[sourcePage],'showPage('+sourcePage+')'))
+ if(procedurePage&&procedurePage!==sourcePage&&procedurePage!==n)links.push(btn('Leer '+(t===5?'diagnóstico':t===4||procedurePage===56?'estacionamiento':t===2?'marchas':procedurePage===44?'revisiones':'arranque')+' · '+labels[procedurePage],'showPage('+procedurePage+')'))
+ if(n===sourcePage&&sourceButton.querySelector('img'))links.push(btn('Ampliar dibujo','enlarge(sourceButton)'))
+ related.innerHTML=links.join('')
+ sheet.hidden=true;scaleSheet.disabled=true;loadText.hidden=false;loadText.innerText='Abriendo el manual…'
+ try{
+  const doc=await(pdfPromise??=loadBook())
+  if(token!==drawId)return
+  const page=await doc.getPage(n)
+  if(token!==drawId)return
+  const viewport=page.getViewport({scale:4})
+  const temp=document.createElement('canvas')
+  temp.width=Math.ceil(viewport.width);temp.height=Math.ceil(viewport.height)
+  await page.render({canvasContext:temp.getContext('2d'),viewport}).promise
+  if(token!==drawId)return
+  // Exclude the printer registration marks from the numbered pages.
+  const dx=labels[n]?Math.floor(temp.width*.125):0,dy=labels[n]?Math.floor(temp.height*.155):0
+  sheet.width=temp.width-2*dx;sheet.height=temp.height-2*dy
+  sheet.getContext('2d').drawImage(temp,-dx,-dy)
+  sheet.setAttribute('aria-label','Manual Yamaha, página '+(labels[n]||n))
+  loadText.hidden=true;sheet.hidden=false;scaleSheet.disabled=false
+  largePage=!largePage;changeScale()
+ }catch(err){
+  if(token!==drawId)return
+  pdfPromise=null
+  loadText.innerText='No se ha podido mostrar esta página. Pulsa Abrir PDF y busca la página '+(labels[n]||n)+'.'
+ }
+}
 function enlarge(el){
- detail.innerHTML=el.classList.contains('photo')?'<img src="p170.png" alt="Grizzly 700 FI de 2007">Grizzly 700 FI · 2007':el.innerHTML+'<p>'+app.querySelector('h1').innerText+'</p>'
+ detail.innerHTML=el.classList.contains('photo')?'<img src="p170.png" alt="Grizzly 700 FI de 2007">Grizzly 700 FI · 2007':el.querySelector('.frame').outerHTML+'<p>'+app.querySelector('h1').innerText+'</p>'
  zoom.showModal()
 }
 function picture(k){
  let ref=t===2?342:t===5?[200,190,200,0,200,251][i]:t===6?[190,251,251,310,341,342,342][i]:drawings[k]?k:0
- if(!ref)return '<button class="picture" aria-label="Ampliar ilustración" onclick="enlarge(this)">'+icon(k)+'</button>'
+ const num=ref?Math.floor(ref/10):topicPage()
+ const caption='Ver manual · Pág. '+labels[num]
+ if(!ref)return '<button class="picture" onclick="openReader(this,'+num+')">'+icon(k)+'<small>'+caption+'</small></button>'
  const [,,,x,y]=lessons[t]?.[i]||[]
  const pin=x?'<span class="pin" style="left:'+x+'%;top:'+y+'%"></span>':''
- return '<button class="drawing" onclick="enlarge(this)" aria-label="Ampliar dibujo del manual"><span class="frame"><img src="p'+ref+'.png" alt="Ilustración del manual Yamaha, página '+drawings[ref]+'">'+pin+'</span><small>YFM7FGPW · 2007 · pág. '+drawings[ref]+' · Ampliar +</small></button>'
+ return '<button class="drawing" onclick="openReader(this,'+num+')" aria-label="'+caption+'"><span class="frame"><img src="p'+ref+'.png" alt="Ilustración del manual Yamaha, página '+labels[num]+'">'+pin+'</span><small>'+caption+'</small></button>'
 }
 function answer(n){answers[i]=(i===2?['P','R','N','H','L','No lo sé']:['Sí','No','No lo sé'])[n];go(5,i+1)}
 function grade(n){
@@ -161,7 +265,7 @@ function grade(n){
 function go(topic,index=0){
  silence();t=topic;i=index
  if(t===-1){
- app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700 FI · 2007</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p><small>Guía paso a paso · YFM7FGPW</small></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="enlarge(this)"><img src="p170.png" alt="Ampliar dibujo de la Grizzly"><small>Manual Yamaha · Vista lateral · Ampliar +</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">La conducción requiere formación práctica. No uses el móvil mientras conduces.<br>Manual Yamaha YFM7FGPW · 2007 · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
+ app.innerHTML='<section class="hero"><div class="intro"><div><div class="tag">Grizzly 700 FI · 2007</div><h1>Hola, Iñaki.</h1><p>Vamos a conocer tu Yamaha.</p><small>Guía paso a paso · YFM7FGPW</small></div>'+btn(icon('key')+topics[0],'go(0)','primary')+'</div><button class="photo" onclick="openReader(this,17)"><img src="p170.png" alt="Vista lateral de la Grizzly"><small>Ver manual · Pág. 3-1</small></button></section><div class="grid">'+topics.map((l,j)=>j?btn('<span>'+icon(symbols[j])+'</span>'+l,'go('+j+')'):'').join('')+'</div><small class="note">La conducción requiere formación práctica. No uses el móvil mientras conduces.<br>Manual Yamaha YFM7FGPW · 2007 · <a href="https://atvsafety.org/the-golden-rules/">Seguridad en quad</a></small>'
  narration='Hola, Iñaki. Vamos a conocer tu Yamaha. Esta guía es para practicar en casa. '+topics.join('. ')
  }else{
  let total=lessons[t]?.length??(t===5?7:quiz.length),next=i+1<total?btn('Siguiente →','go('+t+','+(i+1)+')','primary'):btn('Ir al inicio','go(-1)','primary')
